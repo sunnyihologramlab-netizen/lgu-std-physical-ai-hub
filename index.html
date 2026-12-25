@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="서비스 피지컬 AI · 월드모델 국제표준화 & 멀티에이전트 허브 — LG유플러스 CTO 테크인텔리전스팀 표준화 현황판 (2026-12-25 기준)">
+<meta name="robots" content="noindex, nofollow">
+<title>서비스 피지컬 AI · 월드모델 국제표준화 &amp; 멀티에이전트 허브 (2026-12-25)</title>
+<style>
+  :root{
+    --bg:#F5F3EC; --paper:#FFFDF8; --ink:#1E1D19; --sub:#5B574B; --muted:#8A8577;
+    --line:#DCD5C2; --line2:#EAE4D4; --bronze:#8A5A1A; --bronze-soft:#F3E7D2;
+    --teal:#0F6B62; --teal-soft:#DDEBE8; --blue:#1F5FA8; --blue-soft:#DCE7F5;
+    --green:#2F6F3E; --green-soft:#DDEDE0; --amber:#8A5D00; --amber-soft:#F6EBCB;
+    --red:#A63A28; --red-soft:#F6DED8; --grey-soft:#ECE8DC;
+    --radius:16px; --shadow:0 1px 0 rgba(30,29,25,.04), 0 8px 24px -18px rgba(30,29,25,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",Segoe UI,Roboto,sans-serif;
+    font-size:15.5px; line-height:1.62; -webkit-text-size-adjust:100%;}
+  a{color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(31,95,168,.35)}
+  a:hover{border-bottom-color:var(--blue)}
+  h1,h2,h3,h4{line-height:1.3; letter-spacing:-.01em; margin:0}
+  p{margin:0}
+  ul{margin:0; padding-left:1.15em}
+  li{margin:.22em 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em; background:var(--grey-soft); padding:.08em .38em; border-radius:5px; word-break:break-word}
+  .wrap{max-width:1280px; margin:0 auto; padding:0 22px}
+
+  /* ---------- header ---------- */
+  header.top{background:var(--ink); color:#F5F3EC; position:sticky; top:0; z-index:40; box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .top-inner{display:flex; gap:18px; align-items:center; padding:14px 22px 10px; max-width:1280px; margin:0 auto; flex-wrap:wrap}
+  .brand{min-width:260px; flex:1 1 420px}
+  .brand .eyebrow{font-size:11.5px; letter-spacing:.14em; color:#C8B892; text-transform:uppercase; font-weight:700}
+  .brand h1{font-size:clamp(17px,2.1vw,23px); font-weight:800; margin-top:2px}
+  .brand .sub{font-size:12.5px; color:#BDB8A8; margin-top:2px}
+  .search-wrap{position:relative; flex:1 1 320px; max-width:520px}
+  #global-search{width:100%; padding:11px 40px 11px 14px; border-radius:12px; border:1px solid #4A473E; background:#2A2924; color:#F5F3EC; font-size:14.5px; outline:none}
+  #global-search::placeholder{color:#9A9585}
+  #global-search:focus{border-color:#C8B892; background:#333129}
+  .search-ico{position:absolute; right:13px; top:50%; transform:translateY(-50%); color:#9A9585; font-size:15px; pointer-events:none}
+  #search-results{position:absolute; top:calc(100% + 8px); left:0; right:0; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 50px -18px rgba(0,0,0,.45); max-height:62vh; overflow:auto; padding:6px; display:none; z-index:60}
+  #search-results.open{display:block}
+  #search-results .sr-head{padding:8px 10px; font-size:12px; color:var(--muted); letter-spacing:.02em}
+  .sr-item{padding:9px 10px; border-radius:10px; cursor:pointer; border:0}
+  .sr-item:hover,.sr-item:focus{background:var(--bronze-soft); outline:none}
+  .sr-item .t{font-weight:700; font-size:14px}
+  .sr-item .m{font-size:11.5px; color:var(--bronze); font-weight:700; letter-spacing:.03em}
+  .sr-item .s{font-size:12.5px; color:var(--sub); margin-top:1px}
+  .sr-empty{padding:14px 10px; color:var(--sub); font-size:13.5px}
+
+  nav.tabs{max-width:1280px; margin:0 auto; padding:0 14px 8px; display:flex; gap:6px; overflow-x:auto; scrollbar-width:thin}
+  .tab-btn{flex:0 0 auto; border:1px solid #46433A; background:transparent; color:#D9D4C3; padding:8px 14px; border-radius:999px; font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap; letter-spacing:-.01em}
+  .tab-btn .num{display:inline-block; font-size:11px; color:#C8B892; margin-right:4px; font-variant-numeric:tabular-nums}
+  .tab-btn:hover{border-color:#C8B892; color:#fff}
+  .tab-btn.active{background:#F5F3EC; color:var(--ink); border-color:#F5F3EC}
+  .tab-btn.active .num{color:var(--bronze)}
+
+  main{padding:26px 0 40px}
+  .tab-panel{display:none; animation:fade .18s ease}
+  .tab-panel.active{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+  .sec-head{margin:8px 0 14px}
+  .sec-head .kicker{font-size:11.5px; letter-spacing:.16em; color:var(--bronze); font-weight:800; text-transform:uppercase}
+  .sec-head h2{font-size:clamp(21px,2.5vw,28px); font-weight:800; margin-top:2px}
+  .sec-head p{color:var(--sub); margin-top:4px; max-width:980px}
+  h3.blk{font-size:18px; font-weight:800; margin:30px 0 10px; display:flex; align-items:center; gap:8px}
+  h3.blk::before{content:""; width:5px; height:20px; border-radius:3px; background:var(--bronze); display:inline-block}
+  h4.sub{font-size:15.5px; font-weight:800; margin:14px 0 6px}
+  .muted{color:var(--sub)}
+  .small{font-size:12.8px}
+  .tiny{font-size:11.8px; color:var(--muted)}
+
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px}
+  .grid{display:grid; gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  @media(max-width:1080px){.g4,.g6{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:760px){.g2,.g3,.g4,.g6{grid-template-columns:1fr}}
+
+  /* KPI */
+  .kpi{padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--paper); position:relative; overflow:hidden}
+  .kpi::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--bronze)}
+  .kpi .l{font-size:11.5px; font-weight:800; color:var(--bronze); letter-spacing:.02em}
+  .kpi .v{font-size:19px; font-weight:800; margin-top:2px; line-height:1.25}
+  .kpi .d{font-size:12.5px; color:var(--sub); margin-top:3px}
+
+  /* chips */
+  .chip{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap; letter-spacing:.01em; border:1px solid transparent}
+  .c-done{background:var(--green-soft); color:var(--green); border-color:#B9D5BF}
+  .c-prog{background:var(--blue-soft); color:var(--blue); border-color:#B7CCE8}
+  .c-plan{background:var(--grey-soft); color:#5B574B; border-color:#D7D1C0}
+  .c-check{background:var(--amber-soft); color:var(--amber); border-color:#E4D29E}
+  .c-out{background:var(--red-soft); color:var(--red); border-color:#E3BBB0}
+  .c-bronze{background:var(--bronze-soft); color:var(--bronze); border-color:#DFC9A4}
+
+  /* tables */
+  .tbl-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--paper)}
+  table.t{width:100%; border-collapse:collapse; font-size:13.6px; min-width:720px}
+  table.t th{background:#F0EBDD; text-align:left; font-size:12px; letter-spacing:.03em; color:#514D40; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; vertical-align:bottom}
+  table.t td{padding:10px 12px; border-bottom:1px solid var(--line2); vertical-align:top}
+  table.t tr:last-child td{border-bottom:0}
+  table.t td strong{font-weight:800}
+  table.t .wide{min-width:200px}
+
+  /* callouts */
+  .callout{border:1px solid var(--line); border-left:5px solid var(--bronze); border-radius:12px; background:var(--paper); padding:14px 16px; margin:12px 0}
+  .callout.teal{border-left-color:var(--teal)}
+  .callout.dark{background:var(--ink); color:#F5F3EC; border-color:var(--ink)}
+  .callout.dark a{color:#E9D8AE; border-bottom-color:#8a7c5c}
+  .callout .ct{font-weight:800; font-size:14px; margin-bottom:2px}
+  .quote{background:var(--bronze-soft); border:1px dashed #D8BE92; border-radius:12px; padding:12px 14px; font-size:14px; font-weight:600}
+  .quote .cp{float:right; font-size:11.5px; font-weight:800; color:var(--bronze); border:1px solid #C9A76E; border-radius:8px; padding:1px 8px; cursor:pointer; background:#FFF9EC}
+  .quote .cp:hover{background:#F0DDBB}
+
+  svg{display:block; max-width:100%; height:auto}
+  .svg-frame{background:var(--paper); border:1px solid var(--line); border-radius:15px; padding:10px 10px 6px; box-shadow:var(--shadow)}
+  .svg-cap{font-size:12px; color:var(--muted); padding:4px 8px 6px; text-align:right}
+
+  /* monitor screens */
+  .screen{border:1px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden; display:flex; flex-direction:column}
+  .screen .bar{display:flex; align-items:center; justify-content:space-between; padding:9px 12px; background:var(--ink); color:#F5F3EC; font-size:12.5px; font-weight:800}
+  .screen .bar span.tag{font-size:10.5px; color:#C8B892; letter-spacing:.08em}
+  .screen .body{padding:12px 13px; font-size:13.2px}
+  .screen .mock{height:46px; border-radius:8px; border:1px solid var(--line2); margin-bottom:8px; display:flex; gap:5px; padding:5px}
+  .screen .mock i{display:block; border-radius:4px; background:var(--grey-soft); flex:1}
+  .screen .mock i.hl{background:var(--bronze-soft); border:1px solid #DCC49E}
+  .screen .mock.two i:first-child{flex:1.4}
+  .screen .lbl{font-size:11.5px; font-weight:800; color:var(--bronze); margin-bottom:2px}
+
+  /* gantt */
+  .gantt{border:1px solid var(--line); border-radius:14px; background:var(--paper); overflow-x:auto}
+  .gantt-inner{min-width:880px; padding:12px 14px 14px}
+  .g-row{display:grid; grid-template-columns:236px repeat(12,minmax(0,1fr)); align-items:center; gap:0; min-height:34px; border-bottom:1px solid var(--line2)}
+  .g-row:last-child{border-bottom:0}
+  .g-row.head{border-bottom:1px solid var(--line); font-size:11.5px; font-weight:800; color:var(--sub); min-height:30px}
+  .g-row.head .g-cell{text-align:center; padding:3px 2px}
+  .g-row.head .g-cell.q{border-left:1px solid var(--line); color:var(--bronze)}
+  .g-label{padding:5px 10px 5px 2px; font-size:12.8px; font-weight:700; line-height:1.3}
+  .g-label small{display:block; font-weight:500; color:var(--muted); font-size:11px}
+  .g-cell{grid-row:1; height:22px; border-radius:7px}
+  .g-cell em{font-style:normal; font-size:10.8px; font-weight:800; color:#fff; padding:0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; line-height:22px}
+  .g-cell.month-grid{background:transparent; border-radius:0; border-left:1px dashed var(--line2); height:100%; pointer-events:none}
+  .bar-bronze{background:#A97B3A} .bar-teal{background:#2E8379} .bar-blue{background:#3F78B8} .bar-green{background:#4F8A5F} .bar-grey{background:#8E8878} .bar-ink{background:#3B3930}
+
+  /* checklist */
+  .chk-group{margin-top:14px}
+  .chk-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; background:#F0EBDD; border:1px solid var(--line); border-bottom:0; border-radius:12px 12px 0 0}
+  .chk-head h4{font-size:14.5px; font-weight:800}
+  .chk-head .pg{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--sub); font-weight:700}
+  .pgbar{width:110px; height:7px; background:#E4DECE; border-radius:999px; overflow:hidden}
+  .pgbar i{display:block; height:100%; width:0; background:var(--bronze); transition:width .2s}
+  .chk-list{border:1px solid var(--line); border-top:0; border-radius:0 0 12px 12px; background:var(--paper); padding:4px 4px}
+  .chk-item{display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:8px; cursor:pointer}
+  .chk-item:hover{background:#F7F2E4}
+  .chk-item input{margin-top:4px; width:17px; height:17px; accent-color:var(--bronze); flex:0 0 auto; cursor:pointer}
+  .chk-item .ct{font-size:13.8px; font-weight:600}
+  .chk-item .cm{font-size:12px; color:var(--sub); display:block; font-weight:400}
+  .chk-item input:checked + .ct{color:var(--muted); text-decoration:line-through}
+  .chk-tools{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  .btn{border:1px solid var(--line); background:var(--paper); border-radius:10px; padding:7px 12px; font-size:12.5px; font-weight:800; cursor:pointer; color:var(--ink)}
+  .btn:hover{border-color:var(--bronze); color:var(--bronze)}
+  .btn.dark{background:var(--ink); color:#F5F3EC; border-color:var(--ink)}
+
+  /* glossary */
+  .term-card{border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:14px 16px}
+  .term-card .en{font-size:16px; font-weight:800; letter-spacing:-.01em; color:var(--ink)}
+  .term-card .ko{font-size:12.5px; font-weight:800; color:var(--bronze); margin-top:1px}
+  .term-card .def{font-size:13.8px; margin-top:5px}
+  .term-card .ex{font-size:13px; margin-top:7px; background:#F4EFE2; border-left:3px solid var(--bronze); padding:7px 10px; border-radius:0 8px 8px 0}
+  .term-card .ex b{font-weight:800; color:var(--bronze); font-size:11.5px; letter-spacing:.04em}
+  #glossary-search{width:100%; max-width:460px; padding:9px 12px; border-radius:11px; border:1px solid var(--line); background:var(--paper); font-size:14px}
+  .gl-empty{padding:16px; color:var(--sub); font-size:13.5px; display:none}
+  .hl-flash{animation:flash 1.6s ease}
+  @keyframes flash{0%{box-shadow:0 0 0 3px rgba(138,90,26,.55)} 100%{box-shadow:0 0 0 0 rgba(138,90,26,0)}}
+
+  footer{border-top:1px solid var(--line); background:#EFEADA; padding:22px 0 36px; font-size:12.6px; color:var(--sub)}
+  footer h4{font-size:13px; color:var(--ink); font-weight:800; margin:0 0 6px}
+  .src-list{columns:2; column-gap:28px}
+  @media(max-width:760px){.src-list{columns:1}}
+  .src-list li{break-inside:avoid; margin:.28em 0}
+
+  .print-only{display:none}
+  @media print{
+    @page{size:A4 landscape; margin:10mm}
+    body{background:#fff; font-size:10.2pt}
+    header.top{position:static; box-shadow:none; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .search-wrap, nav.tabs, .chk-tools, .cp, .no-print, #search-results{display:none !important}
+    .tab-panel{display:block !important; page-break-before:auto}
+    .tab-panel + .tab-panel{page-break-before:always}
+    .card,.screen,.svg-frame,.kpi,.tbl-scroll,.term-card,.gantt{break-inside:avoid; box-shadow:none}
+    .print-only{display:block}
+    a{color:inherit; border-bottom:0}
+    .gantt{overflow:visible}
+    .tbl-scroll{overflow:visible}
+    table.t{min-width:0}
+    .gantt-inner{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="eyebrow">LG Uplus · CTO Technology Intelligence Team</div>
+      <h1>서비스 피지컬 AI · 월드모델 국제표준화 &amp; 멀티에이전트 허브</h1>
+      <div class="sub">표준화 거버넌스 · 멀티에이전트 파이프라인 · 2027 실행 현황판 · 기준일 2026-12-25 (v1.0 · 공개용)</div>
+    </div>
+    <div class="search-wrap">
+      <input id="global-search" type="search" autocomplete="off" placeholder="전체 검색: P4216, HITL, 토큰 128, Voice AI, SEP, 자격증 …" aria-label="전체 검색">
+      <span class="search-ico">⌕</span>
+      <div id="search-results" role="listbox" aria-label="검색 결과"></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="허브 탭">
+    <button class="tab-btn active" data-tab="overview" role="tab"><span class="num">01</span>개요 · 파이프라인</button>
+    <button class="tab-btn" data-tab="standards" role="tab"><span class="num">02</span>표준화 전략 · 기관 비교</button>
+    <button class="tab-btn" data-tab="wintech" role="tab"><span class="num">03</span>Winning Tech 2027 · 기여형 Agent</button>
+    <button class="tab-btn" data-tab="tech" role="tab"><span class="num">04</span>기술 아키텍처</button>
+    <button class="tab-btn" data-tab="roadmap" role="tab"><span class="num">05</span>2027 로드맵 · 실행 현황</button>
+    <button class="tab-btn" data-tab="ax" role="tab"><span class="num">06</span>AI 자격증 7 · 업무 AX</button>
+    <button class="tab-btn" data-tab="glossary" role="tab"><span class="num">07</span>전문 용어집</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ====================================================================== TAB 1 -->
+<section class="tab-panel active" id="panel-overview" data-panel="overview">
+
+  <div class="sec-head">
+    <div class="kicker">01 · Overview</div>
+    <h2>표준화 → 표준특허(SEP)까지, 멀티에이전트로 한 번에 — 2026-12-25 기준</h2>
+    <p>타 기고·표준 동향 모니터링부터 기고 초안, 기술·중복성 검증, 특허·SEP 후보 도출, 멀티에이전트 일괄 실행·리뷰, 최종 기고·권리화까지 한 흐름으로 잇는 표준화 운영 허브입니다. 야간에는 에이전트가 자율 실행하고, 오전 일찍 사람이 다중 모니터에서 교차 검토(HITL)하는 <strong>24시간 AX 운영 사이클</strong>을 전제로 합니다.</p>
+  </div>
+
+  <div class="grid g6">
+    <div class="kpi searchable" data-tab="overview" data-title="IEC TC 100/WG 12"><div class="l">IEC TC 100 / WG 12</div><div class="v">2022~ 참여</div><div class="d">토크나이저·메타버스·피지컬 AI 유즈케이스</div></div>
+    <div class="kpi searchable" data-tab="overview" data-title="IEEE P4501 · AI-14"><div class="l">IEEE P4501</div><div class="v">AI-14 제안</div><div class="d">Non-voting member 등록(12-23) · 2027-02-16 논의</div></div>
+    <div class="kpi searchable" data-tab="overview" data-title="IEEE P4216"><div class="l">IEEE P4216</div><div class="v">Active PAR</div><div class="d">AI World Model 평가(2026-11-04) · 가입 문의 발송(12-25)</div></div>
+    <div class="kpi searchable" data-tab="overview" data-title="KOROS → ISO/TC 299"><div class="l">KOROS → ISO/TC 299</div><div class="v">신청 접수</div><div class="d">2026-12-25 · SC 4 · SC 9 · SC 11</div></div>
+    <div class="kpi searchable" data-tab="overview" data-title="AI 수료증·디지털 배지 7"><div class="l">AI 수료증·배지</div><div class="v">7개 후보</div><div class="d">회사 공식 수료증·배지(국가공인 아님)</div></div>
+    <div class="kpi searchable" data-tab="overview" data-title="멀티 모니터 3~4화면"><div class="l">다중 모니터</div><div class="v">3~4화면</div><div class="d">승인 요청 중 · 신규 투자 0원(유휴 장비)</div></div>
+  </div>
+
+  <h3 class="blk">1.1 표준화 → 특허·SEP 멀티에이전트 파이프라인</h3>
+  <div class="svg-frame">
+  <svg viewBox="0 0 1200 246" role="img" aria-label="타 기고·표준 동향 모니터링에서 최종 기고·권리화까지 6단계 파이프라인">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8A5A1A"/>
+      </marker>
+    </defs>
+    <path d="M1068,64 C1068,14 108,14 108,60" fill="none" stroke="#8A5A1A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+    <text x="588" y="11" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8A5A1A">피드백 루프 — 모니터링 · 검증 · 제출 결과를 다음 사이클에 반영</text>
+
+    <!-- 1 -->
+    <rect x="20" y="70" width="176" height="118" rx="14" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <rect x="20" y="70" width="176" height="7" rx="3.5" fill="#8A5A1A"/>
+    <circle cx="42" cy="99" r="13" fill="#1E1D19"/><text x="42" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#F5F3EC">1</text>
+    <text x="108" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">타 기고·표준</text>
+    <text x="108" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">동향 모니터링</text>
+    <text x="108" y="150" text-anchor="middle" font-size="11.2" fill="#5B574B">IEEE SA PAR · IEC TC 100</text>
+    <text x="108" y="166" text-anchor="middle" font-size="11.2" fill="#5B574B">ITU-T SG21 · ISO/TC 299</text>
+
+    <!-- 2 -->
+    <rect x="212" y="70" width="176" height="118" rx="14" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <rect x="212" y="70" width="176" height="7" rx="3.5" fill="#8A5A1A"/>
+    <circle cx="234" cy="99" r="13" fill="#1E1D19"/><text x="234" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#F5F3EC">2</text>
+    <text x="300" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">표준화 기고</text>
+    <text x="300" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">초안 작성</text>
+    <text x="300" y="150" text-anchor="middle" font-size="11.2" fill="#5B574B">WG 12 · P4501 (AI-14)</text>
+    <text x="300" y="166" text-anchor="middle" font-size="11.2" fill="#5B574B">P4216 · KOROS / ISO</text>
+
+    <!-- 3 -->
+    <rect x="404" y="70" width="176" height="118" rx="14" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <rect x="404" y="70" width="176" height="7" rx="3.5" fill="#8A5A1A"/>
+    <circle cx="426" cy="99" r="13" fill="#1E1D19"/><text x="426" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#F5F3EC">3</text>
+    <text x="492" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">기술·중복성</text>
+    <text x="492" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">검증</text>
+    <text x="492" y="150" text-anchor="middle" font-size="11.2" fill="#5B574B">선행기술 · 표준 중복 대조</text>
+    <text x="492" y="166" text-anchor="middle" font-size="11.2" fill="#5B574B">Multi-Agent Verification Loop</text>
+
+    <!-- 4 -->
+    <rect x="596" y="70" width="176" height="118" rx="14" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <rect x="596" y="70" width="176" height="7" rx="3.5" fill="#8A5A1A"/>
+    <circle cx="618" cy="99" r="13" fill="#1E1D19"/><text x="618" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#F5F3EC">4</text>
+    <text x="684" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">특허·SEP 후보</text>
+    <text x="684" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">도출</text>
+    <text x="684" y="150" text-anchor="middle" font-size="11.2" fill="#5B574B">청구항 ↔ 표준 요구사항 매핑</text>
+    <text x="684" y="166" text-anchor="middle" font-size="11.2" fill="#5B574B">SEP Lifecycle Governance</text>
+
+    <!-- 5 -->
+    <rect x="788" y="70" width="176" height="118" rx="14" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <rect x="788" y="70" width="176" height="7" rx="3.5" fill="#8A5A1A"/>
+    <circle cx="810" cy="99" r="13" fill="#1E1D19"/><text x="810" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#F5F3EC">5</text>
+    <text x="876" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">멀티에이전트</text>
+    <text x="876" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">일괄 실행·리뷰</text>
+    <text x="876" y="150" text-anchor="middle" font-size="11.2" fill="#5B574B">Agentic Orchestration</text>
+    <text x="876" y="166" text-anchor="middle" font-size="11.2" fill="#5B574B">야간 배치 → 오전 HITL 검토</text>
+
+    <!-- 6 -->
+    <rect x="980" y="70" width="176" height="118" rx="14" fill="#1E1D19" stroke="#1E1D19"/>
+    <rect x="980" y="70" width="176" height="7" rx="3.5" fill="#C8B892"/>
+    <circle cx="1002" cy="99" r="13" fill="#F5F3EC"/><text x="1002" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#1E1D19">6</text>
+    <text x="1068" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#F5F3EC">최종 기고·권리화</text>
+    <text x="1068" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#F5F3EC">(제출 · SEP)</text>
+    <text x="1068" y="150" text-anchor="middle" font-size="11.2" fill="#C8B892">사람 승인 게이트(HITL)</text>
+    <text x="1068" y="166" text-anchor="middle" font-size="11.2" fill="#C8B892">기고 제출 → 표준 · 권리화</text>
+
+    <!-- arrows -->
+    <line x1="197" y1="128" x2="210" y2="128" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr)"/>
+    <line x1="389" y1="128" x2="402" y2="128" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr)"/>
+    <line x1="581" y1="128" x2="594" y2="128" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr)"/>
+    <line x1="773" y1="128" x2="786" y2="128" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr)"/>
+    <line x1="965" y1="128" x2="978" y2="128" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr)"/>
+
+    <text x="600" y="222" text-anchor="middle" font-size="12.5" fill="#5B574B">각 단계는 에이전트가 1차 산출물을 만들고, <tspan font-weight="800" fill="#1E1D19">외부 발송 · 투표 · 기고 제출</tspan>은 사람이 승인하는 Human-in-the-Loop 구조로 운영합니다.</text>
+    <text x="600" y="240" text-anchor="middle" font-size="11.5" fill="#8A8577">특허·SEP 단계는 일반화된 표준-특허 연계 프로세스(SEP Pipeline)만 표현하며, 미공개 특허 내용은 포함하지 않습니다.</text>
+  </svg>
+  <div class="svg-cap">그림 1 · 표준화 → 특허(SEP) 멀티에이전트 파이프라인 (6단계 + 피드백 루프)</div>
+  </div>
+
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card searchable" data-tab="overview" data-title="모니터링 에이전트"><h4 class="sub" style="margin-top:0">① 모니터링 에이전트</h4><p class="small muted">IEEE SA Active PAR, IEC TC 100/WG 12 문서, ITU-T SG21, ISO/TC 299, KOROS 공지, 통신 3사 뉴스룸·보도자료, arXiv를 야간에 훑어 변동분만 요약합니다.</p></div>
+    <div class="card searchable" data-tab="overview" data-title="초안·검증 에이전트"><h4 class="sub" style="margin-top:0">② 초안·검증 에이전트</h4><p class="small muted">기고 초안을 쓰는 에이전트와 이를 비판적으로 검증하는 에이전트를 분리합니다. 중복성·선행기술·실현성을 교차 검증(Multi-Agent Verification Loop)합니다.</p></div>
+    <div class="card searchable" data-tab="overview" data-title="SEP 후보·리뷰 에이전트"><h4 class="sub" style="margin-top:0">③ SEP 후보·리뷰 에이전트</h4><p class="small muted">청구항 후보와 표준 요구사항을 양방향으로 매핑해 SEP 후보를 도출하고, 사람이 최종 기고·권리화를 승인합니다.</p></div>
+  </div>
+
+  <h3 class="blk">1.2 24시간 AX 운영 사이클 — 야간 자율 실행 → 오전 HITL 검토 → 낮 핵심 집중</h3>
+  <div class="svg-frame">
+  <svg viewBox="0 0 1200 292" role="img" aria-label="24시간 AX 운영 사이클: 야간 에이전트 자율 실행, 오전 사람 검토, 낮 핵심 집중">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8A5A1A"/>
+      </marker>
+    </defs>
+    <!-- night -->
+    <rect x="20" y="18" width="360" height="204" rx="16" fill="#1E1D19"/>
+    <text x="44" y="48" font-size="12" font-weight="800" fill="#C8B892" letter-spacing="1">NIGHT · 22:00 – 07:00</text>
+    <text x="44" y="76" font-size="20" font-weight="800" fill="#F5F3EC">에이전트 자율 실행</text>
+    <text x="44" y="108" font-size="14" fill="#E8E1CE">• 글로벌 트렌드 센싱</text>
+    <text x="44" y="134" font-size="14" fill="#E8E1CE">• 타 기고 · 특허 모니터링</text>
+    <text x="44" y="160" font-size="14" fill="#E8E1CE">• 초안 · 논문 1차 검증</text>
+    <text x="44" y="186" font-size="14" fill="#E8E1CE">• 시뮬레이션 · 리서치 배치</text>
+    <text x="44" y="212" font-size="11.5" fill="#A8A394">산출물 4종 → 오전 검토로 전달</text>
+
+    <!-- morning -->
+    <rect x="420" y="18" width="360" height="204" rx="16" fill="#FFFDF8" stroke="#8A5A1A" stroke-width="2"/>
+    <text x="444" y="48" font-size="12" font-weight="800" fill="#8A5A1A" letter-spacing="1">MORNING · 07:30 – 09:00</text>
+    <text x="444" y="76" font-size="20" font-weight="800" fill="#1E1D19">사람 검토 (HITL)</text>
+    <text x="444" y="108" font-size="14" fill="#3A382F">• 다중 모니터에서 4대 산출물</text>
+    <text x="444" y="130" font-size="14" fill="#3A382F">  한 번에 교차 검토</text>
+    <text x="444" y="156" font-size="14" fill="#3A382F">• 우선순위 · 리스크 판단</text>
+    <text x="444" y="182" font-size="14" fill="#3A382F">• 승인 / 반려, 오늘의 액션 확정</text>
+    <text x="444" y="212" font-size="11.5" fill="#8A8577">의사결정 속도 ↑ · 누락 방지</text>
+
+    <!-- day -->
+    <rect x="820" y="18" width="360" height="204" rx="16" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <text x="844" y="48" font-size="12" font-weight="800" fill="#0F6B62" letter-spacing="1">DAY · 09:00 – 18:00</text>
+    <text x="844" y="76" font-size="20" font-weight="800" fill="#1E1D19">핵심 집중</text>
+    <text x="844" y="108" font-size="14" fill="#3A382F">• 표준 기고 · 회의 대응</text>
+    <text x="844" y="134" font-size="14" fill="#3A382F">• 팀 협업 · 얼라인</text>
+    <text x="844" y="160" font-size="14" fill="#3A382F">• 핵심 판단 · 의사결정</text>
+    <text x="844" y="186" font-size="14" fill="#3A382F">• 에이전트는 보조 · 후속 실행</text>
+    <text x="844" y="212" font-size="11.5" fill="#8A8577">사람의 시간은 판단에만 사용</text>
+
+    <line x1="384" y1="120" x2="416" y2="120" stroke="#8A5A1A" stroke-width="2.4" marker-end="url(#arr2)"/>
+    <line x1="784" y1="120" x2="816" y2="120" stroke="#8A5A1A" stroke-width="2.4" marker-end="url(#arr2)"/>
+    <path d="M1000,224 C1000,268 200,268 200,228" fill="none" stroke="#8A5A1A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr2)"/>
+    <text x="600" y="282" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8A5A1A">다음 야간 배치 큐 — 낮에 확정한 질문 · 승인 · 반려 사유를 그대로 이어받음</text>
+  </svg>
+  <div class="svg-cap">그림 2 · 24시간 AX 운영 사이클 (야간 자율 → 오전 HITL → 낮 핵심 집중)</div>
+  </div>
+
+  <div class="grid g4" style="margin-top:12px">
+    <div class="card searchable" data-tab="overview" data-title="야간 산출물 ① 글로벌 트렌드"><div class="chip c-bronze">산출물 ①</div><h4 class="sub">글로벌 트렌드 센싱</h4><p class="small muted">표준·논문·통신사 발표에서 새 항목만 추려 1페이지 요약으로 만듭니다.</p></div>
+    <div class="card searchable" data-tab="overview" data-title="야간 산출물 ② 타 기고·특허"><div class="chip c-bronze">산출물 ②</div><h4 class="sub">타 기고 · 특허 모니터링</h4><p class="small muted">경쟁 기고와 Active PAR, 공개 특허의 변동을 추적해 중복·차별 지점을 표시합니다.</p></div>
+    <div class="card searchable" data-tab="overview" data-title="야간 산출물 ③ 초안·논문 검증"><div class="chip c-bronze">산출물 ③</div><h4 class="sub">초안 · 논문 1차 검증</h4><p class="small muted">수치·인용·용어 정합성을 교차 확인하고, 사람이 볼 쟁점만 남깁니다.</p></div>
+    <div class="card searchable" data-tab="overview" data-title="야간 산출물 ④ 시뮬레이션·특허 결과"><div class="chip c-bronze">산출물 ④</div><h4 class="sub">시뮬레이션 · 리서치 배치</h4><p class="small muted">시뮬레이션 실험과 리서치 배치를 돌려 결과 표를 아침에 제출합니다.</p></div>
+  </div>
+
+  <h3 class="blk">1.3 다중 모니터 3~4화면 추가 필요성 — 리더십 결재용 1장 요약</h3>
+  <div class="callout dark">
+    <div class="ct">한 줄 결론</div>
+    <p>야간에 에이전트가 만들어 둔 <strong>4대 산출물(트렌드 · 타 기고 · 초안 검증 · 특허/시뮬레이션 결과)</strong>을 <strong>오전 07:30~09:00에 한 번에 교차 검토</strong>하려면, 한 화면으로는 부족합니다. <strong>3~4화면이면 서로 다른 산출물을 나란히 두고 대조</strong>할 수 있어 의사결정 속도와 누락 방지가 함께 올라갑니다. <strong>신규 구매는 없습니다 — 사내 유휴 장비 활용(추가 투자 0원).</strong></p>
+  </div>
+
+  <div class="grid g4">
+    <div class="screen searchable" data-tab="overview" data-title="화면 1 표준 기고문 작성·비교">
+      <div class="bar"><span>화면 1</span><span class="tag">WRITE · DIFF</span></div>
+      <div class="body">
+        <div class="mock two"><i class="hl"></i><i></i></div>
+        <div class="lbl">표준 기고문 작성 / 비교</div>
+        <p class="small">기고 초안(좌)과 WG12·P4501·P4216 원문·기존 기고(우)를 나란히 두고 문단 단위로 대조·수정.</p>
+        <p class="tiny" style="margin-top:6px">없을 때: 창 전환마다 문맥을 잃고 인용 오류·누락이 생김</p>
+      </div>
+    </div>
+    <div class="screen searchable" data-tab="overview" data-title="화면 2 경쟁사·타 기고 실시간 모니터링">
+      <div class="bar"><span>화면 2</span><span class="tag">SENSE · FEED</span></div>
+      <div class="body">
+        <div class="mock"><i></i><i class="hl"></i><i></i></div>
+        <div class="lbl">경쟁사 · 타 기고 실시간 모니터링</div>
+        <p class="small">IEEE SA Active PAR · IEC TC 100 · ITU-T SG21 · ISO/TC 299 · 통신 3사 뉴스룸 · arXiv 피드를 상시 표시.</p>
+        <p class="tiny" style="margin-top:6px">없을 때: 새 기고·PAR 변동을 놓쳐 대응이 늦어짐</p>
+      </div>
+    </div>
+    <div class="screen searchable" data-tab="overview" data-title="화면 3 에이전트 파이프라인·검증 콘솔">
+      <div class="bar"><span>화면 3</span><span class="tag">RUN · VERIFY</span></div>
+      <div class="body">
+        <div class="mock"><i></i><i></i><i class="hl"></i></div>
+        <div class="lbl">에이전트 파이프라인 · 검증 콘솔</div>
+        <p class="small">야간 배치 실행 로그, 에이전트 산출물, 교차 검증 결과·충돌 항목을 한 화면에서 확인.</p>
+        <p class="tiny" style="margin-top:6px">없을 때: 어느 단계가 막혔는지·무엇이 충돌인지 추적이 끊김</p>
+      </div>
+    </div>
+    <div class="screen searchable" data-tab="overview" data-title="화면 4 특허 청구항·시뮬레이션 결과 대조">
+      <div class="bar"><span>화면 4</span><span class="tag">MAP · CHECK</span></div>
+      <div class="body">
+        <div class="mock two"><i></i><i class="hl"></i></div>
+        <div class="lbl">특허 청구항 · 시뮬레이션 결과 대조</div>
+        <p class="small">청구항 후보(좌)와 시뮬레이션·평가 결과 표(우)를 나란히 두고 요구사항과 수치를 대조.</p>
+        <p class="tiny" style="margin-top:6px">없을 때: 청구항과 표준·결과의 정합성 확인이 사후로 밀림</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-scroll" style="margin-top:14px">
+    <table class="t">
+      <thead><tr><th>결재 항목</th><th>내용</th><th>효과</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="overview" data-title="시간 단축 — 다중 모니터"><td><strong>시간 단축</strong></td><td>기고문–원문 대조, 산출물–로그 비교, 결과–청구항 대조의 화면 전환 제거</td><td>오전 검토(07:30~09:00) 안에 4대 산출물을 일괄 처리</td><td>정량 절감률은 도입 후 2주 로그로 실측 예정</td></tr>
+        <tr class="searchable" data-tab="overview" data-title="누락 방지 — 다중 모니터"><td><strong>누락 방지</strong></td><td>모니터링 피드 상시 표시 + 검증 콘솔 + 체크리스트</td><td>새 PAR·타 기고·충돌 항목 누락 최소화</td><td>—</td></tr>
+        <tr class="searchable" data-tab="overview" data-title="투자 대비 효과 — 유휴 장비"><td><strong>투자 대비 효과</strong></td><td>사내 유휴 장비 활용, 신규 구매 0원</td><td>기존 1대 → 3~4화면으로 작업 환경 확장</td><td>비용 0원 · 유휴 자산 활용</td></tr>
+        <tr class="searchable" data-tab="overview" data-title="24시간 AX 사이클 연계"><td><strong>24시간 AX 사이클</strong></td><td>야간 에이전트 자율 실행 산출물 4종을 오전에 교차 검토</td><td>의사결정 속도 향상 · 낮 시간은 핵심 판단에 집중</td><td>사람 승인 게이트(HITL) 유지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h4 class="sub" style="margin-top:0">승인 요청 문장 (복사용)</h4>
+      <div class="quote searchable" data-tab="overview" data-title="승인 요청 문장"><button class="cp" data-copy="q-approve">복사</button><span id="q-approve">금번 요청은 신규 구매가 아닌 사내 유휴 장비를 활용한 업무 환경 개선 건입니다. 야간에는 멀티에이전트가 글로벌 트렌드 센싱·타 기고/특허 모니터링·초안 검증·시뮬레이션 배치를 자율 실행하고, 오전 07:30~09:00에는 그 4대 산출물을 한 번에 교차 검토(HITL)하는 24시간 AX 운영 사이클을 운영합니다. 이를 위해 표준 기고문 대조(화면 1), 타 기고 실시간 모니터링(화면 2), 에이전트 파이프라인·검증 콘솔(화면 3), 특허 청구항·시뮬레이션 결과 대조(화면 4)의 3~4화면이 필요합니다. 생산성·품질 검증 결과를 축적해 팀 표준화 파이프라인으로 공유하겠습니다. 김선희 배상</span></div>
+      <p class="tiny" style="margin-top:8px">※ 2026-12-24 유휴 장비 모니터 1대 신청 사유(인접정보 토크나이제이션 유즈케이스 개발, NVIDIA 디지털 트윈 기반 시뮬레이션 실행·검증, 멀티 에이전트 병렬 작업, IEC/IEEE 영문 기고문 교차 검수)를 3~4화면 근거로 확장한 문안입니다.</p>
+    </div>
+    <div class="card">
+      <h4 class="sub" style="margin-top:0">운영 원칙 4 (표준화 거버넌스)</h4>
+      <ul class="small">
+        <li><strong>Human-in-the-Loop</strong> — 외부 발송·투표·기고 제출·권리화는 사람 승인 후 실행.</li>
+        <li><strong>Single Source of Truth</strong> — 기준 파일 1개를 두고 모든 에이전트가 같은 기준으로 작업.</li>
+        <li><strong>경계 준수</strong> — 공개 문서에는 일반화된 프로세스만 기록(미공개 특허·내부 정보 미포함).</li>
+        <li><strong>SEP Lifecycle Governance</strong> — 기고 → 채택 → 청구항 정합성 → 라이선스까지 단계별 관리.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== TAB 2 -->
+<section class="tab-panel" id="panel-standards" data-panel="standards">
+  <div class="sec-head">
+    <div class="kicker">02 · Standardization Strategy</div>
+    <h2>표준화 방향 &amp; 기관 비교 — 토크나이저 · 월드모델 · 평가 프레임워크, 그리고 ISO</h2>
+    <p>주력은 <strong>IEC TC 100/WG 12</strong>(토크나이저)와 <strong>IEEE P4501</strong>(센서·상태·행동 공통 토크나이징), 새 본진은 <strong>IEEE P4216</strong>(AI 월드모델 평가)입니다. ISO는 직접 가입이 아니라 <strong>KOROS 경유 ISO/TC 299</strong>로 연결합니다.</p>
+  </div>
+
+  <h3 class="blk">2.1 표준화 방향 4축</h3>
+  <div class="grid g4">
+    <div class="card searchable" data-tab="standards" data-title="토크나이저 표준화"><div class="chip c-bronze">축 1 · TOKENIZER</div><h4 class="sub">토크나이저 (공통 토큰화)</h4><p class="small">이기종 센서·상태·행동 시퀀스를 하나의 공통 토큰으로 묶는 규격. 토큰 계량·유즈케이스.</p><p class="tiny" style="margin-top:6px">WG 12 · P4501 AI-14</p></div>
+    <div class="card searchable" data-tab="standards" data-title="월드모델 표준화"><div class="chip c-bronze">축 2 · WORLD MODEL</div><h4 class="sub">월드모델 · 월드액션모델(WAM)</h4><p class="small">환경 상태와 변화를 예측·생성하는 AI 월드모델. 서비스 피지컬 AI의 추론·계획 계층.</p><p class="tiny" style="margin-top:6px">P4216 · P3704 · ITU-T SG21</p></div>
+    <div class="card searchable" data-tab="standards" data-title="평가 프레임워크 표준화"><div class="chip c-bronze">축 3 · EVALUATION</div><h4 class="sub">평가 프레임워크</h4><p class="small">일관성·현실성·다운스트림 태스크 지원 능력을 어떻게 측정할 것인가. Evaluation-Driven Standardization.</p><p class="tiny" style="margin-top:6px">P4216 · P3704</p></div>
+    <div class="card searchable" data-tab="standards" data-title="표준 간 정합성"><div class="chip c-bronze">축 4 · ALIGNMENT</div><h4 class="sub">표준 간 정합성 (토큰 → 모델 → 평가)</h4><p class="small">토큰 규격(WG12·P4501)이 월드모델(P4216)과 평가에서 어떻게 쓰이는지 연결해, 같은 용어·지표가 관통하도록 정렬.</p><p class="tiny" style="margin-top:6px">WG 12 ↔ P4501 ↔ P4216</p></div>
+  </div>
+
+  <h3 class="blk">2.2 “ISO도 해야 하나?” — 결론: 직접 가입은 없음, KOROS 경유 ISO/TC 299가 정답</h3>
+  <div class="grid g2">
+    <div class="card callout teal searchable" data-tab="standards" data-title="ISO도 해야 하나 — KOROS 경유 ISO/TC 299">
+      <div class="ct">질문에 대한 답</div>
+      <p class="small">ISO는 <strong>국가표준기구(한국: 국가기술표준원 KATS)가 회원</strong>인 체계라 개인·회사가 ISO에 직접 가입할 수 없습니다. 국내에서 ISO 로봇 표준(ISO/TC 299)으로 이어지는 창구가 <strong>지능형로봇표준포럼(KOROS)</strong> — ISO/TC 299 국내 간사기관입니다.</p>
+      <ul class="small" style="margin-top:8px">
+        <li><strong>2026-12-25</strong> KOROS 온라인 가입 신청 접수 완료 — <strong>SC 4(소프트웨어 프레임워크) · SC 9(의료로봇) · SC 11(로봇 응용)</strong></li>
+        <li>가입비: 무료(운영규정 제45조 원칙 무료)</li>
+        <li>역할: 주력은 IEC/IEEE, ISO/TC 299는 국내 간사기관 경유 <strong>분과 활동·관찰·연계</strong></li>
+        <li>참고: TC 249 등 전통의학 계열 ISO는 이번 표준화 트랙에서 제외(2026-12-23 결정)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="sub" style="margin-top:0">왜 이 순서인가 — 우선순위</h4>
+      <ul class="small">
+        <li><strong>1순위 · IEC TC 100/WG 12</strong> — 2022년부터 이어온 토크나이저·유즈케이스(기존 지킴이). 2027년 TTA 지원은 연 1회뿐이므로 유즈케이스 1~2건으로 가볍게.</li>
+        <li><strong>1순위 · IEEE P4501 + IEEE P4216</strong> — 같은 <strong>IEEE C/AISC</strong> 위원회. P4501은 AI-14(공통 토큰화)가 2027-02-16 회의에 반영 예정, P4216은 2026-11-04 승인된 신규 Active PAR로 평가 기준을 초기부터 선점.</li>
+        <li><strong>관찰 · ITU-T SG21 (TR.WM)</strong> — 월드모델 기술 프레임워크 초안. 통신사 동향 모니터링·사내 보고 명분용.</li>
+        <li><strong>국내 창구 · KOROS → ISO/TC 299</strong> — SC 9 의료로봇·SC 11 로봇 응용은 홈·돌봄 서비스 로봇과 맞닿음.</li>
+        <li><strong>참고 제외 · IEEE P4198</strong> — 산업 현장용 월드모델 아키텍처로 서비스 피지컬 AI 스코프와 결이 다름.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="blk">2.3 기관별 특성 비교표</h3>
+  <div class="tbl-scroll">
+    <table class="t">
+      <thead>
+        <tr><th>기관 / 표준</th><th>상태 · 일정</th><th>범위 · 역할</th><th>우리 포지션 · 액션</th><th>우선순위</th></tr>
+      </thead>
+      <tbody>
+        <tr class="searchable" data-tab="standards" data-title="IEC TC 100/WG 12 토크나이저">
+          <td><strong>IEC TC 100 / WG 12</strong><br><span class="tiny">멀티미디어·메타버스·피지컬 AI</span></td>
+          <td>2022~ 참여</td>
+          <td>토크나이저·토큰 계량, 멀티모달 입력·토큰 유즈케이스</td>
+          <td>유즈케이스 1~2건 기고(연 1회 TTA 지원 고려)</td>
+          <td><span class="chip c-done">주력 · 참여 중</span></td>
+        </tr>
+        <tr class="searchable" data-tab="standards" data-title="IEEE P4501 Physical AI AI-14">
+          <td><strong>IEEE P4501</strong><br><span class="tiny">Physical AI · IEEE C/AISC</span></td>
+          <td>2026-12-23 Non-voting member 등록<br>선희님 AI-14 제안 반영 → <strong>2027-02-16</strong> 논의<br>회의 02-16 · 03-09 · 04-06</td>
+          <td>기능 모델: perception → 상태 인식 → planning → guardrail → action. 월드모델은 reasoning/planning 층. 첫 외부 리에종 후보 ISO/IEC JTC 1/SC 42.</td>
+          <td><strong>AI-14</strong> <em>Common Tokenization for Sensor, State, and Action Sequences</em> (WS1 용어 · WS2 요구사항) 기고문 완성. 의장 TTA 김영재 수석. 참여: TTA·ETRI·KCL·KTL·NIST·AsiaInfo.</td>
+          <td><span class="chip c-done">주력 · 등록 완료</span></td>
+        </tr>
+        <tr class="searchable" data-tab="standards" data-title="IEEE P4216 AI World Model Evaluation">
+          <td><strong>IEEE P4216</strong><br><span class="tiny">AI World Model 평가 · IEEE C/AISC</span></td>
+          <td><strong>Active PAR 2026-11-04</strong><br>2026-12-25 가입 문의 메일 발송</td>
+          <td><em>Standard for the Evaluation of Artificial Intelligence World Models</em> — 멀티모달 정보로 환경 상태·변화를 예측·생성하는 월드모델의 평가 프레임워크·지표·방법(일관성·현실성·다운스트림 태스크 지원)</td>
+          <td>WG Chair <strong>Bowen Zhou</strong>(Tsinghua · Shanghai AI Lab, IEEE Fellow) · IEEE SA Program Manager Christy Bahn. 회신 오면 리플렉터 구독·첫 회의 참석 → 평가 지표 기고.</td>
+          <td><span class="chip c-prog">1순위 · 신규</span></td>
+        </tr>
+        <tr class="searchable" data-tab="standards" data-title="IEEE P3704 Embodied Intelligence Evaluation">
+          <td><strong>IEEE P3704</strong><br><span class="tiny">Embodied Intelligence 평가</span></td>
+          <td>Active PAR 2025-09-10</td>
+          <td><em>Standard for Evaluation Methods for the Capabilities of Embodied Intelligence</em> — 기초 모듈 / 통합 시스템 / 실사용 응용의 3계층 평가</td>
+          <td>의장 <strong>Bowen Zhou</strong> 동일(P4216과 동시 의장). 같은 평가 축 — 모니터링·연계.</td>
+          <td><span class="chip c-plan">인접 · 모니터링</span></td>
+        </tr>
+        <tr class="searchable" data-tab="standards" data-title="KOROS ISO/TC 299">
+          <td><strong>KOROS → ISO/TC 299</strong><br><span class="tiny">지능형로봇표준포럼 · 로봇</span></td>
+          <td>2026-12-25 온라인 신청 접수<br>승인 대기</td>
+          <td>ISO/TC 299 국내 간사기관. SC 4 소프트웨어 프레임워크 · SC 9 의료로봇 · SC 11 로봇 응용</td>
+          <td>분과 배정 확인 → 대응위원회 활동. ISO는 개인 직접 가입 불가, KOROS 경유.</td>
+          <td><span class="chip c-prog">국내 창구 · 접수 완료</span></td>
+        </tr>
+        <tr class="searchable" data-tab="standards" data-title="ITU-T SG21 TR.WM 월드모델">
+          <td><strong>ITU-T SG21</strong><br><span class="tiny">TR.WM</span></td>
+          <td>월드모델 기술 프레임워크 초안(2026-04)</td>
+          <td>월드모델 기술 프레임워크·필수 역량. 통신사 중심 정부 간 표준화</td>
+          <td>통신사 동향 모니터링·사내 보고 명분. 직접 기고는 후순위.</td>
+          <td><span class="chip c-plan">모니터링</span></td>
+        </tr>
+        <tr class="searchable" data-tab="standards" data-title="IEEE P4198 제외">
+          <td><strong>IEEE P4198</strong><br><span class="tiny">산업 현장용 월드모델</span></td>
+          <td>Active PAR 2026-09</td>
+          <td>산업 현장용 월드모델 아키텍처</td>
+          <td>서비스 피지컬 AI 스코프와 결이 달라 <strong>참고 제외</strong></td>
+          <td><span class="chip c-out">참고 제외</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tiny" style="margin-top:6px">출처: IEEE SA 공식 페이지(P4216 · P3704 · P4501), IEC TC 100/WG 12 및 KOROS 활동 기록(2026-12-25). 기관별 이메일은 IEEE SA 공식 담당자 1건(Christy Bahn, c.bahn@ieee.org)만 표기했습니다.</p>
+
+  <h3 class="blk">2.4 다가오는 마감 · 회의 캘린더</h3>
+  <div class="tbl-scroll">
+    <table class="t" style="min-width:560px">
+      <thead><tr><th>일자</th><th>항목</th><th>내용</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="standards" data-title="2026-12-31 P4501 유즈케이스 양식·AI-06 마감"><td><strong>2026-12-31</strong></td><td>IEEE P4501</td><td>유즈케이스 양식 피드백 마감 · AI-06 마감</td><td><span class="chip c-check">임박</span></td></tr>
+        <tr class="searchable" data-tab="standards" data-title="2027-02-11 P4501 AI-10"><td><strong>2027-02-11</strong></td><td>IEEE P4501</td><td>AI-10 마감</td><td><span class="chip c-plan">예정</span></td></tr>
+        <tr class="searchable" data-tab="standards" data-title="2027-02-16 P4501 회의 AI-14"><td><strong>2027-02-16</strong></td><td>IEEE P4501 회의</td><td>AI-14(센서·상태·행동 공통 토크나이징) 논의 예정</td><td><span class="chip c-check">핵심</span></td></tr>
+        <tr class="searchable" data-tab="standards" data-title="2027-03-09 P4501 회의"><td><strong>2027-03-09</strong></td><td>IEEE P4501 회의</td><td>정기 회의(2/16 · 3/9 · 4/6)</td><td><span class="chip c-plan">예정</span></td></tr>
+        <tr class="searchable" data-tab="standards" data-title="2027-04-06 P4501 회의"><td><strong>2027-04-06</strong></td><td>IEEE P4501 회의</td><td>정기 회의</td><td><span class="chip c-plan">예정</span></td></tr>
+        <tr class="searchable" data-tab="standards" data-title="P4216 회의 일정"><td><strong>회신 대기</strong></td><td>IEEE P4216</td><td>가입 절차·리플렉터·WG 회의 일정 안내 대기(2026-12-25 문의 발송)</td><td><span class="chip c-prog">대기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================================================================== TAB 3 -->
+<section class="tab-panel" id="panel-wintech" data-panel="wintech">
+  <div class="sec-head">
+    <div class="kicker">03 · Winning Tech 2027 &amp; Contribution Agent</div>
+    <h2>2027 통신사 Winning Tech 3대 아이템 &amp; 기여형(Gap-Filling) Agent 전략</h2>
+    <p>트렌드 센싱의 대상은 <strong>① 초저지연 실시간 Voice AI</strong>, <strong>② 서비스 피지컬 AI · 월드액션모델(WAM)</strong>, <strong>③ 멀티에이전트 협업·상호운용성(A2A)</strong> 세 축입니다. 에이전트는 팀과 대립하지 않고, 팀 로드맵과 병렬 비교해 <strong>빠지고 놓치는 빈칸(White Space)</strong>을 먼저 찾아 메우고 표준·표준특허(SEP)로 연결하는 <strong>보완·기여형(Force-Multiplier) 스탠스</strong>로 운영합니다.</p>
+  </div>
+
+  <h3 class="blk">3.1 2027년 국내외 통신사 핵심 Winning Tech 3대 아이템</h3>
+
+  <!-- item 1 -->
+  <div class="card searchable" data-tab="wintech" data-title="Winning Tech ① 초저지연 실시간 Voice AI Full-Duplex Agentic Voice" style="margin-bottom:14px">
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+      <span class="chip c-bronze">WINNING TECH ①</span>
+      <h3 style="font-size:19px">초저지연 실시간 Voice AI <span class="muted" style="font-weight:600; font-size:15px">— Full-Duplex Agentic Voice</span></h3>
+    </div>
+    <p class="small" style="margin-top:6px"><strong>한 줄 정의:</strong> 말하는 중에도 듣고, 끼어들기·맞장구를 처리하며, 한 통화 안에서 실제 업무(조회·예약·인증)까지 끝내는 전이중(Full-Duplex) 음성 에이전트.</p>
+    <div class="grid g2" style="margin-top:10px">
+      <div>
+        <h4 class="sub">국내외 통신사 방향 <span class="chip c-done">2026 공개 자료 확인</span></h4>
+        <ul class="small">
+          <li><strong>LG유플러스</strong> — 익시오(ixi-O) → 익시오 프로(MWC26, 2026-03): 통화·문자·일정 맥락 이해, Voice AI로 화자 식별·감정·의도 파악. 오픈AI Realtime API 기반 Agentic AICC(2026-05). Ericsson과 네트워크 기반 Voice AI·AI-native network 협력(2026-07). '모두의 AI' 카카오 컨소시엄에서 전화 AI 채널 담당(2026-08~12).</li>
+          <li><strong>KT</strong> — Full Duplex S2S 모델(2026-10): 기본 문답 첫 응답 평균 300ms 이내(자체 평가), 끼어들기 양보·맞장구 처리, 도구 호출로 업무 시스템 연결(Agentic AICC).</li>
+          <li><strong>SKT</strong> — 에이닷올(2026-12-14): 앱 설치 없이 전화·문자로 AI 사용, 공공 증명서 79종 발급, 자체 모델·음성 엔진.</li>
+          <li><strong>글로벌</strong> — 통신사·클라우드 사업자 모두 리얼타임 음성 API·S2S 모델을 상담·비서 채널로 확장 중(개별 수치·점유율은 확인 필요).</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="sub">기회 · 연계 표준 · 특허/SEP 포인트</h4>
+        <ul class="small">
+          <li><strong>기회</strong> — 고령층·디지털 취약계층 접근성(전화 한 통), 통신망을 'Voice AI 인프라'로, B2B Agentic AICC.</li>
+          <li><strong>연계 표준</strong> — ITU-T SG21(멀티미디어·콘텐츠), IEEE P4501(대화 이벤트를 센서·상태·행동 토큰 시퀀스로), IEC TC 100/WG 12.</li>
+          <li><strong>특허·SEP 포인트</strong> — 전이중 턴테이킹·끼어들기 처리, 통화 내 도구 호출 조건·권한, 에이전트 발신 통화 인증·표시(KT·LG유플러스 각각 피클과 MOU, 2026-12-22), 통화 맥락 상태 토큰화.</li>
+          <li><strong>자동 센싱 키워드</strong> — <code>full-duplex voice</code>, <code>speech-to-speech</code>, <code>turn-taking</code>, <code>barge-in</code>, <code>realtime API</code>, <code>Agentic AICC</code>, <code>voice agent telecom</code></li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:8px">근거: <a href="https://news.lguplus.com/21271" target="_blank" rel="noopener">LG유플러스 뉴스룸(MWC26)</a> · <a href="https://www.lguplus.com/biz/insight/success-case/909" target="_blank" rel="noopener">LG U+ Agentic AICC(2026-05)</a> · <a href="https://www.digitaltoday.co.kr/en/view/83377/lg-uplus-to-target-global-voice-ai-market-with-ixi-o" target="_blank" rel="noopener">LG U+–Ericsson(2026-07)</a> · <a href="https://kode.kt.com/blog/article/17469" target="_blank" rel="noopener">KT Full Duplex S2S(2026-10)</a> · <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261214010005558" target="_blank" rel="noopener">모두의 AI 출시(2026-12-14)</a></p>
+  </div>
+
+  <!-- item 2 -->
+  <div class="card searchable" data-tab="wintech" data-title="Winning Tech ② 서비스 피지컬 AI 월드액션모델 Service Physical AI WAM" style="margin-bottom:14px">
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+      <span class="chip c-bronze">WINNING TECH ②</span>
+      <h3 style="font-size:19px">서비스 피지컬 AI · 월드액션모델 <span class="muted" style="font-weight:600; font-size:15px">— Service Physical AI / WAM</span></h3>
+    </div>
+    <p class="small" style="margin-top:6px"><strong>한 줄 정의:</strong> 5G-A/6G·엣지·클라우드와 홈·돌봄 로봇을 연결하고, 움직이는 영역(ROI)만 토큰화한 월드모델로 상태를 예측·평가하는 서비스 로봇 AI.</p>
+    <div class="grid g2" style="margin-top:10px">
+      <div>
+        <h4 class="sub">국내외 통신사 방향 <span class="chip c-done">2026 공개 자료 확인</span></h4>
+        <ul class="small">
+          <li><strong>6G Vision Fest 2026(2026-12-09)</strong> — 3사 모두 AI-RAN·AI 엣지·피지컬 AI 전시. SKT 'Hyper AI Network'(기지국 AI-RAN이 휴머노이드 로봇의 복잡 판단 분담, 산업 현장 안전 순찰 로봇), KT 'AI 엣지'(전국 약 3,500개 통신국사 기반, 설비 점검·지하 터널 탐사·조선 용접 로봇), LG유플러스는 LG전자 CLOiD 로봇과 스마트홈 시연 및 NVIDIA GPU 플랫폼 기반 로봇 AI 학습·실시간 판단 분산 인프라 공동 연구.</li>
+          <li><strong>SKT</strong> — NVIDIA Omniverse 기반 Digital Twin Platform + Robot Training Platform, NVIDIA Cosmos 활용 Skill Factory(합성 데이터·Sim2Real) 공개(2026-03~05).</li>
+          <li><strong>KT</strong> — K RaaS(로봇-as-a-Service) 플랫폼, VLA·R2X 에이전트(2026-03).</li>
+          <li><strong>LG유플러스</strong> — 익시오 프로가 로봇과 결합한 피지컬 AI로 확장(MWC26), 스마트홈·돌봄 접점.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="sub">기회 · 연계 표준 · 특허/SEP 포인트</h4>
+        <ul class="small">
+          <li><strong>기회</strong> — 통신사 엣지·네트워크를 '서비스 로봇의 두뇌 인프라'로. 홈·돌봄(고령자 기능 회복 모니터링) 특화 평가 기준 선점.</li>
+          <li><strong>연계 표준</strong> — IEEE P4216(AI World Model 평가), IEEE P4501(AI-14), IEEE P3704(Embodied Intelligence 평가), IEC TC 100/WG 12, KOROS → ISO/TC 299(SC 9 의료로봇 · SC 11 로봇 응용).</li>
+          <li><strong>특허·SEP 포인트</strong> — 동적 ROI 토큰 예산 배분, 센서·상태·행동 공통 토큰 시퀀스, 월드모델 평가 지표(일관성·현실성·다운스트림), 엣지-클라우드 분산 롤아웃.</li>
+          <li><strong>자동 센싱 키워드</strong> — <code>AI-RAN</code>, <code>AI edge</code>, <code>physical AI robot</code>, <code>world model</code>, <code>world action model</code>, <code>digital twin</code>, <code>NVIDIA Omniverse</code>, <code>NVIDIA Cosmos</code>, <code>sim-to-real</code>, <code>CLOiD</code></li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:8px">근거: <a href="https://biz.chosun.com/en/en-it/2026/12/09/O5DK2ZZQLBFBFGTE5UOIAUIGFY/" target="_blank" rel="noopener">6G Vision Fest 2026(2026-12-09)</a> · <a href="https://news.sktelecom.com/222343" target="_blank" rel="noopener">SKT MWC26(2026-03)</a> · <a href="https://news.sktelecom.com/224677" target="_blank" rel="noopener">SKT Physical AI 전략(2026-05)</a> · <a href="https://kode.kt.com/blog/article/12004" target="_blank" rel="noopener">KT K RaaS(2026-03)</a></p>
+  </div>
+
+  <!-- item 3 -->
+  <div class="card searchable" data-tab="wintech" data-title="Winning Tech ③ 멀티에이전트 협업·상호운용성 Agent-to-Agent Personal AI Collaboration" style="margin-bottom:14px">
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+      <span class="chip c-bronze">WINNING TECH ③</span>
+      <h3 style="font-size:19px">멀티에이전트 협업·상호운용성 <span class="muted" style="font-weight:600; font-size:15px">— Agent-to-Agent / Personal AI Collaboration</span></h3>
+    </div>
+    <p class="small" style="margin-top:6px"><strong>한 줄 정의:</strong> 개인 AI 비서·에이전트가 나를 대신해 행동(예약·발신·결제)할 때 위임·승인·신원·데이터 주권을 지키며 다른 에이전트와 협업하는 신뢰 레이어.</p>
+    <div class="grid g2" style="margin-top:10px">
+      <div>
+        <h4 class="sub">국내외 통신사 방향 <span class="chip c-done">2026 공개 자료 확인</span></h4>
+        <ul class="small">
+          <li><strong>모두의 AI 3개 컨소시엄(2026-08 선정 · 2026-12-14 출시)</strong> — SKT '에이닷올', KT '이음큐브', 카카오+LG '톡톡박사'. 이용자 확인·승인 절차와 개인정보 최소 활용을 전제로 실행형 AI 에이전트 구현.</li>
+          <li><strong>KT '이음 인사이드'</strong> — 양방향 오픈 MCP로 외부 서비스에 에이전트를 탑재·연결.</li>
+          <li><strong>KT · LG유플러스 각각 피클과 MOU(2026-12-22)</strong> — AI 에이전트 발신 통화 인증·표시 체계 협력(KT), AI 에이전트 간 연동·고객 서비스 협력(LG유플러스).</li>
+          <li><strong>LG유플러스 '페르소나 인텔리전스'(2026-05)</strong> — 통신·웹·앱 데이터를 통합한 초개인화 AI.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="sub">기회 · 연계 표준 · 특허/SEP 포인트</h4>
+        <ul class="small">
+          <li><strong>기회</strong> — 에이전트 간(A2A) 신뢰 레이어. 통신사가 발신 인증·신원·과금·위임 기록을 쥘 수 있는 영역.</li>
+          <li><strong>연계 표준</strong> — MCP(모델 컨텍스트 프로토콜), A2A(Agent2Agent) 계열 — 국제표준 번호·현황은 <strong>확인 필요</strong>. ITU-T SG21, IEEE C/AISC, 분산 신원.</li>
+          <li><strong>특허·SEP 포인트</strong> — 위임 토큰(권한 범위·만료·취소), 에이전트 신원·발신 통화 인증·표시, 승인·동의 기록(HITL), 에이전트 간 세션·메모리 상호운용.</li>
+          <li><strong>자동 센싱 키워드</strong> — <code>agent-to-agent</code>, <code>A2A</code>, <code>MCP</code>, <code>personal AI agent</code>, <code>delegation governance</code>, <code>agent identity</code>, <code>통화 인증</code>, <code>데이터 주권</code></li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:8px">근거: <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261214010005558" target="_blank" rel="noopener">모두의 AI 출시(2026-12-14)</a> · <a href="https://www.dt.co.kr/article/12082212" target="_blank" rel="noopener">디지털타임스 3사 3색(2026-09)</a> · <a href="https://www.yna.co.kr/view/AKR20261222059451017" target="_blank" rel="noopener">KT·LG유플러스–피클 MOU(2026-12-22)</a> · <a href="https://www.mt.co.kr/tech/2026/05/28/2026052013375857298" target="_blank" rel="noopener">LG유플러스 페르소나 인텔리전스(2026-05)</a></p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table class="t">
+      <thead><tr><th>아이템</th><th>통신사 접점</th><th>표준 트랙</th><th>우리 기여 지점 (Gap)</th><th>센싱 주기</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="wintech" data-title="3대 아이템 요약 Voice AI"><td><strong>① Voice AI</strong></td><td>통화·상담·익시오·에이닷올·이음큐브</td><td>ITU-T SG21 · P4501 토큰화</td><td>대화 이벤트의 상태·행동 토큰 규격, 통화 인증·위임</td><td>주간</td></tr>
+        <tr class="searchable" data-tab="wintech" data-title="3대 아이템 요약 서비스 피지컬 AI"><td><strong>② 서비스 피지컬 AI · WAM</strong></td><td>AI-RAN · AI 엣지 · CLOiD · 로봇 서비스</td><td>P4216 · P4501 · P3704 · ISO/TC 299</td><td>월드모델 평가 기준(일관성·현실성·다운스트림), ROI 토큰화</td><td>주간</td></tr>
+        <tr class="searchable" data-tab="wintech" data-title="3대 아이템 요약 A2A"><td><strong>③ A2A · 개인 비서</strong></td><td>모두의 AI · MCP · 통화 인증</td><td>MCP · A2A 계열 · ITU-T</td><td>위임·승인 기록, 에이전트 신원 표시 표준</td><td>월간</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tiny" style="margin-top:6px">※ '2026 공개 자료 확인'은 위 링크의 보도자료·뉴스룸·기업 블로그로 확인한 사실이며, 시장 규모·점유율·성장률 등 수치는 별도 검증 전까지 <strong>추정 · 확인 필요</strong>로 표기합니다.</p>
+
+  <h3 class="blk">3.2 자동 트렌드 센싱 파이프라인 (야간 배치 → 오전 브리프)</h3>
+  <div class="grid g3">
+    <div class="card searchable" data-tab="wintech" data-title="트렌드 센싱 소스"><h4 class="sub" style="margin-top:0">소스</h4><p class="small">IEEE SA Active PAR / IEC TC 100·WG 12 문서 / ITU-T SG21 / ISO·KOROS 공지 / 통신 3사 뉴스룸·보도자료 / arXiv cs.RO · cs.AI / 공개 특허 검색.</p></div>
+    <div class="card searchable" data-tab="wintech" data-title="트렌드 센싱 키워드 세트"><h4 class="sub" style="margin-top:0">키워드 세트 (3축)</h4><p class="small">① full-duplex voice · S2S · barge-in · AICC<br>② physical AI · world model · WAM · AI-RAN · AI edge · digital twin<br>③ agent-to-agent · MCP · A2A · delegation governance · 통화 인증</p></div>
+    <div class="card searchable" data-tab="wintech" data-title="트렌드 센싱 산출물"><h4 class="sub" style="margin-top:0">산출물 (매일 07:30까지)</h4><p class="small">1페이지 Winning Tech 브리프(신규·변동·갭·권장 액션) + Gap 맵 업데이트 + 표준 기고 후보 1건. 오전 다중 모니터에서 교차 검토.</p></div>
+  </div>
+
+  <h3 class="blk">3.3 기여형(Gap-Filling / Force-Multiplier) Agent 스탠스</h3>
+  <div class="svg-frame">
+  <svg viewBox="0 0 1200 250" role="img" aria-label="기여형 Agent 흐름: 팀 기존 트랙과 Winning Tech 센싱 에이전트가 만나 Gap 탐지·교차 검증 후 팀 얼라인 표준 기고·SEP 확보로 연결">
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8A5A1A"/>
+      </marker>
+    </defs>
+    <rect x="20" y="30" width="330" height="78" rx="14" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <text x="185" y="60" text-anchor="middle" font-size="17" font-weight="800" fill="#1E1D19">팀 기존 트랙</text>
+    <text x="185" y="84" text-anchor="middle" font-size="12.5" fill="#5B574B">Winning Tech 로드맵 · 과제 · 일정</text>
+
+    <rect x="20" y="140" width="330" height="78" rx="14" fill="#FFFDF8" stroke="#8A5A1A" stroke-width="1.6"/>
+    <text x="185" y="170" text-anchor="middle" font-size="17" font-weight="800" fill="#1E1D19">Winning Tech 센싱 에이전트</text>
+    <text x="185" y="194" text-anchor="middle" font-size="12.5" fill="#5B574B">트렌드 · 타 기고 · 특허 리서치</text>
+
+    <rect x="470" y="52" width="250" height="146" rx="16" fill="#1E1D19"/>
+    <text x="595" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#C8B892" letter-spacing="1">GAP DETECTION</text>
+    <text x="595" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#F5F3EC">Gap 탐지 &amp;</text>
+    <text x="595" y="144" text-anchor="middle" font-size="20" font-weight="800" fill="#F5F3EC">교차 검증</text>
+    <text x="595" y="172" text-anchor="middle" font-size="12.5" fill="#D9D4C3">White Space 발굴</text>
+    <text x="595" y="190" text-anchor="middle" font-size="12.5" fill="#D9D4C3">중복 · 누락 대조</text>
+
+    <rect x="850" y="52" width="330" height="146" rx="16" fill="#FFFDF8" stroke="#8A5A1A" stroke-width="1.6"/>
+    <text x="1015" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#8A5A1A" letter-spacing="1">ALIGN &amp; CONTRIBUTE</text>
+    <text x="1015" y="116" text-anchor="middle" font-size="18.5" font-weight="800" fill="#1E1D19">팀 얼라인 표준 기고 · SEP</text>
+    <text x="1015" y="144" text-anchor="middle" font-size="12.5" fill="#5B574B">표준 트랙 정합 (WG12 · P4501 · P4216)</text>
+    <text x="1015" y="164" text-anchor="middle" font-size="12.5" fill="#5B574B">SEP Lifecycle Governance</text>
+    <text x="1015" y="184" text-anchor="middle" font-size="12.5" fill="#5B574B">팀 성과 기여 (Force-Multiplier)</text>
+
+    <path d="M350,70 C400,70 420,100 468,108" fill="none" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr3)"/>
+    <path d="M350,178 C400,178 420,150 468,142" fill="none" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr3)"/>
+    <line x1="720" y1="125" x2="846" y2="125" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr3)"/>
+    <path d="M1015,52 C1015,8 185,8 185,26" fill="none" stroke="#8A5A1A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr3)"/>
+    <rect x="348" y="13" width="504" height="22" rx="8" fill="#FFFDF8" stroke="#E3D3B6"/>
+    <text x="600" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#8A5A1A">얼라인 피드백 — 센싱 결과를 팀 Winning Tech 로드맵에 반영</text>
+    <text x="600" y="228" text-anchor="middle" font-size="12.5" fill="#5B574B">대립이 아닌 <tspan font-weight="800" fill="#1E1D19">보완 · 기여형(Force-Multiplier)</tspan> — 팀의 일을 먼저 이해하고, 빠진 빈칸을 메워 표준·SEP로 연결합니다.</text>
+  </svg>
+  <div class="svg-cap">그림 3 · 기여형(Gap-Filling) Agent 운영 개념도</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h4 class="sub" style="margin-top:0">기여 원칙 4</h4>
+      <ul class="small">
+        <li><strong>대립이 아닌 보완</strong> — 팀 트랙을 먼저 이해하고, 병렬 비교에서 나온 빈칸만 제안.</li>
+        <li><strong>White Space 우선</strong> — 팀이 이미 잘하는 일은 중복 제안하지 않고, 놓친 표준·평가·권리화 지점을 찾음.</li>
+        <li><strong>교차 검증</strong> — 센싱 결과도 에이전트·사람이 교차 검증(Multi-Agent Verification Loop).</li>
+        <li><strong>표준·SEP로 연결</strong> — 제안은 기고 후보·표준 지표·SEP 후보까지 구체화. 재직 중 직무발명 경계 준수.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="sub" style="margin-top:0">리더십 보고용 문구</h4>
+      <div class="quote searchable" data-tab="wintech" data-title="리더십 보고 문구 — Agentic Sensing" style="margin-bottom:8px"><button class="cp" data-copy="q-lead1">복사</button><span id="q-lead1">팀 Winning Tech 로드맵과 실시간 얼라인되는 Agentic Sensing 체계를 구축하여, 팀 내 사각지대(White Space) 발굴 및 선제적 표준·SEP 확보로 팀 전체 성과에 기여하겠습니다.</span></div>
+      <div class="quote searchable" data-tab="wintech" data-title="리더십 보고 문구 — 24시간 AX 운영" style="margin-bottom:8px"><button class="cp" data-copy="q-lead2">복사</button><span id="q-lead2">야간에는 멀티에이전트가 트렌드·타 기고·특허·시뮬레이션을 자율 분석하고, 오전에는 다중 모니터에서 핵심 산출물을 교차 검토하는 24시간 AX 운영 사이클로 표준화 의사결정 속도를 높이겠습니다.</span></div>
+      <div class="quote searchable" data-tab="wintech" data-title="리더십 보고 문구 — 평가 주도 표준화"><button class="cp" data-copy="q-lead3">복사</button><span id="q-lead3">Evaluation-Driven Standardization 관점에서 서비스 피지컬 AI 월드모델의 평가 기준을 선제적으로 제안하고, IEEE P4216·P4501 및 IEC TC 100/WG 12 트랙과 정합성을 확보하겠습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== TAB 4 -->
+<section class="tab-panel" id="panel-tech" data-panel="tech">
+  <div class="sec-head">
+    <div class="kicker">04 · Technical Architecture</div>
+    <h2>핵심 기술 아키텍처 — 128 토큰 · 동적 영역 선택적 토큰화 · 실영상 + NVIDIA 시뮬레이션 평가</h2>
+    <p>공개 논문·공개 자료로 확인된 사실과 아직 확인이 필요한 가설을 구분해 표기했습니다. 수치·출처가 없는 항목은 <span class="chip c-check">확인 필요</span>로 표시합니다.</p>
+  </div>
+
+  <h3 class="blk">4.1 128 토큰 설계 — PLATO 기반 초기 기준값</h3>
+  <div class="grid g2">
+    <div class="card searchable" data-tab="tech" data-title="128 토큰 PLATO 기준값">
+      <h4 class="sub" style="margin-top:0">확인된 사실 (공개 논문)</h4>
+      <ul class="small">
+        <li><strong>PLATO</strong> — <em>PLATO: A Unified World-State Representation for VLA Perception and Prediction</em> (<a href="https://arxiv.org/abs/2612.34276" target="_blank" rel="noopener">arXiv:2612.34276</a>, 2026-12-21).</li>
+        <li>멀티뷰 관측에서 기하·의미·전방/역방향 동역학 감독으로 학습한 통합 월드스테이트 표현. <strong>128개의 이산 상태 토큰(discrete state tokens)</strong>이 자기회귀 방식의 미래 상태 예측 타깃이자 행동 감독과 함께 쓰임.</li>
+        <li>논문 보고: 미래 상태 감독으로 실제 환경 성공률이 명목 조건 <strong>+11.7%</strong>, 무작위 교란 조건 <strong>+25.4%</strong> 향상. 현재 상태 컨텍스트를 더하면 꽃 꽂기(viewpoint robustness)에서 <strong>+40%</strong>.</li>
+      </ul>
+      <p class="tiny" style="margin-top:8px">용어 — '128 토큰'은 로봇 조작(VLA) 환경에서 제안된 값입니다. 본 연구에서는 <strong>초기 기준값(initial baseline)</strong>으로 참조하며, 최적 토큰 수·코드북 크기(64 / 128 / 256 등)는 어블레이션으로 결정하고 출처·차용 범위를 명시합니다.</p>
+    </div>
+    <div class="card">
+      <h4 class="sub" style="margin-top:0">128 토큰 예산 개념도 (16 × 8 = 128 · 배분은 예시)</h4>
+      <svg viewBox="0 0 760 250" role="img" aria-label="128 토큰 격자 개념도: 정적 컨텍스트 토큰과 동적 ROI 토큰 배분 예시">
+        <g>
+          <!-- 16x8 grid, cell 24 + gap 6 -->
+          <g id="tokgrid"></g>
+        </g>
+        <text x="12" y="20" font-size="13" font-weight="800" fill="#1E1D19">128 토큰 격자 (16 × 8) — 동적 ROI 셀 강조 (배분은 예시)</text>
+        <text x="12" y="234" font-size="12" fill="#8A5A1A">■ 동적 ROI 토큰(움직이는 영역)  ■ 정적 토큰  □ 여유 토큰(미배정)</text>
+        <g transform="translate(540,56)" font-size="12.5" fill="#5B574B">
+          <rect x="0" y="0" width="200" height="92" rx="12" fill="#F3E7D2" stroke="#D8BE92"/>
+          <text x="14" y="26" font-size="13" font-weight="800" fill="#8A5A1A">1차 배분 예시 (16/8/9)</text>
+          <text x="14" y="48" font-size="12.5">동적 ROI 16 · 정적 103</text>
+          <text x="14" y="68" font-size="12.5">여유 9 · 합계 128</text>
+          <text x="14" y="84" font-size="10.8" fill="#8A8577">※ 제안 예시 · 실측 전</text>
+        </g>
+      </svg>
+      <p class="tiny">격자는 128개 토큰 셀을 시각화한 개념도이며, 실제 배분 비율(동적/정적/여유)은 제안 예시로 <strong>실측·어블레이션 전</strong>입니다.</p>
+    </div>
+  </div>
+
+  <h3 class="blk">4.2 동적 영역(움직이는 일부) 선택적 월드모델 토큰화 <span class="chip c-check">제안 · 상세 수치/출처 확인 필요</span></h3>
+  <div class="svg-frame">
+  <svg viewBox="0 0 1200 330" role="img" aria-label="동적 영역 선택적 월드모델 토큰화 개념도: 프레임 → 움직임 마스크 → ROI 토큰 배분 → 월드액션모델 롤아웃 → 평가">
+    <defs>
+      <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8A5A1A"/>
+      </marker>
+    </defs>
+
+    <!-- 1 frame -->
+    <rect x="20" y="30" width="200" height="150" rx="10" fill="#ECE8DC" stroke="#D8D0BC"/>
+    <rect x="36" y="48" width="168" height="114" rx="6" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <rect x="52" y="112" width="70" height="40" rx="4" fill="#E6DFCB"/>
+    <circle cx="140" cy="84" r="16" fill="#8A5A1A" opacity=".85"/>
+    <rect x="124" y="100" width="32" height="46" rx="8" fill="#8A5A1A" opacity=".55"/>
+    <text x="120" y="200" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1D19">① 입력 프레임</text>
+    <text x="120" y="218" text-anchor="middle" font-size="11.5" fill="#5B574B">RGB · 깊이/LiDAR · (선택) 생체신호</text>
+
+    <!-- 2 motion mask -->
+    <rect x="260" y="30" width="200" height="150" rx="10" fill="#1E1D19"/>
+    <rect x="276" y="48" width="168" height="114" rx="6" fill="#2C2A23"/>
+    <rect x="292" y="112" width="70" height="40" rx="4" fill="#3A372E"/>
+    <circle cx="380" cy="84" r="18" fill="#E8B15A"/>
+    <rect x="364" y="100" width="34" height="46" rx="8" fill="#C8954A"/>
+    <text x="360" y="200" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1D19">② 움직임/변화 마스크</text>
+    <text x="360" y="218" text-anchor="middle" font-size="11.5" fill="#5B574B">프레임 차분 · 광류 · 세그멘테이션</text>
+
+    <!-- 3 ROI tokens -->
+    <rect x="500" y="30" width="200" height="150" rx="10" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <g>
+      <rect x="516" y="48" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="538" y="48" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="560" y="48" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="582" y="48" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="604" y="48" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="626" y="48" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="648" y="48" width="16" height="16" rx="3" fill="#E8DFC9"/>
+      <rect x="516" y="68" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="538" y="68" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="560" y="68" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="604" y="68" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="626" y="68" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="648" y="68" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="582" y="68" width="16" height="16" rx="3" fill="#C8954A"/><rect x="516" y="88" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="538" y="88" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="560" y="88" width="16" height="16" rx="3" fill="#C8954A"/><rect x="582" y="88" width="16" height="16" rx="3" fill="#C8954A"/><rect x="604" y="88" width="16" height="16" rx="3" fill="#C8954A"/><rect x="626" y="88" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="648" y="88" width="16" height="16" rx="3" fill="#E8DFC9"/>
+      <rect x="516" y="108" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="538" y="108" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="560" y="108" width="16" height="16" rx="3" fill="#C8954A"/><rect x="582" y="108" width="16" height="16" rx="3" fill="#C8954A"/><rect x="604" y="108" width="16" height="16" rx="3" fill="#C8954A"/><rect x="626" y="108" width="16" height="16" rx="3" fill="#C8954A"/><rect x="648" y="108" width="16" height="16" rx="3" fill="#E8DFC9"/>
+      <rect x="516" y="128" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="538" y="128" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="560" y="128" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="582" y="128" width="16" height="16" rx="3" fill="#C8954A"/><rect x="604" y="128" width="16" height="16" rx="3" fill="#C8954A"/><rect x="626" y="128" width="16" height="16" rx="3" fill="#C8954A"/><rect x="648" y="128" width="16" height="16" rx="3" fill="#E8DFC9"/>
+      <rect x="516" y="148" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="538" y="148" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="560" y="148" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="582" y="148" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="604" y="148" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="626" y="148" width="16" height="16" rx="3" fill="#E8DFC9"/><rect x="648" y="148" width="16" height="16" rx="3" fill="#E8DFC9"/>
+    </g>
+    <text x="600" y="200" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1D19">③ ROI 토큰 배분</text>
+    <text x="600" y="218" text-anchor="middle" font-size="11.5" fill="#5B574B">고해상도 ROI 토큰 + 저해상도 정적 앵커</text>
+
+    <!-- 4 WAM -->
+    <rect x="740" y="30" width="200" height="150" rx="10" fill="#8A5A1A"/>
+    <text x="840" y="92" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFDF8">World-Action</text>
+    <text x="840" y="118" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFDF8">Model</text>
+    <text x="840" y="146" text-anchor="middle" font-size="12" fill="#F3E7D2">Action-Conditioned Rollout</text>
+    <text x="840" y="200" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1D19">④ 월드액션모델 롤아웃</text>
+    <text x="840" y="218" text-anchor="middle" font-size="11.5" fill="#5B574B">행동을 조건으로 다음 상태를 시뮬레이션</text>
+
+    <!-- 5 eval -->
+    <rect x="980" y="30" width="200" height="150" rx="10" fill="#1E1D19"/>
+    <text x="1080" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#C8B892" letter-spacing="1">EVALUATION</text>
+    <text x="1080" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#F5F3EC">일관성 · 현실성</text>
+    <text x="1080" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#F5F3EC">다운스트림 성능</text>
+    <text x="1080" y="200" text-anchor="middle" font-size="14" font-weight="800" fill="#1E1D19">⑤ 평가 (P4216 축)</text>
+    <text x="1080" y="218" text-anchor="middle" font-size="11.5" fill="#5B574B">Sim-to-Real 보정 → 표준 기고</text>
+
+    <line x1="222" y1="105" x2="256" y2="105" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr4)"/>
+    <line x1="462" y1="105" x2="496" y2="105" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr4)"/>
+    <line x1="702" y1="105" x2="736" y2="105" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr4)"/>
+    <line x1="942" y1="105" x2="976" y2="105" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr4)"/>
+
+    <rect x="20" y="250" width="1160" height="62" rx="12" fill="#F3E7D2" stroke="#D8BE92"/>
+    <text x="40" y="276" font-size="13.5" font-weight="800" fill="#8A5A1A">핵심 아이디어 (2026-12-25 선희님 제안 · 설계 가설)</text>
+    <text x="40" y="298" font-size="13" fill="#3A382F">매 프레임 전체를 토큰화하지 않고, 움직임·변화가 있는 <tspan font-weight="800">동적 영역(ROI)</tspan>만 고해상도 토큰으로 쓰고 정적 배경은 저해상도 앵커로 최소 유지 → 토큰 예산(기준 128) 안에서 연산 효율과 상시 관찰 지속성을 확보.</text>
+  </svg>
+  <div class="svg-cap">그림 4 · 동적 영역(움직이는 일부) 선택적 월드모델 토큰화 개념도 (Sparse / Motion-Guided ROI Token Allocation)</div>
+  </div>
+
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card searchable" data-tab="tech" data-title="동적 영역 토큰화 — 설계 가설"><h4 class="sub" style="margin-top:0">무엇을 바꾸나</h4><p class="small">정적 배경 전체 토큰화 → <strong>움직임/변화 마스크로 ROI 선별 → ROI 집중 토큰화 + 정적 앵커 최소 유지</strong>.</p></div>
+    <div class="card searchable" data-tab="tech" data-title="동적 영역 토큰화 — 기대 효과"><h4 class="sub" style="margin-top:0">기대 효과 (가설)</h4><p class="small">토큰·연산 절감, 저전력 상시 관찰(가정용·돌봄 로봇), 급격한 변화에 대한 민감도 유지. <strong>정량 절감률은 미측정 · 확인 필요.</strong></p></div>
+    <div class="card searchable" data-tab="tech" data-title="동적 영역 토큰화 — 선행연구 조사 필요"><h4 class="sub" style="margin-top:0">선행연구 · 표준 연결</h4><p class="small">sparse tokenization, motion-guided attention, dynamic token pruning 계열 조사 필요. 표준은 <strong>IEEE P4501 AI-14</strong>(센서·상태·행동 공통 토큰)와 <strong>WG 12</strong> 토큰 유즈케이스로 연결.</p></div>
+  </div>
+
+  <h3 class="blk">4.3 실제 영상 데이터 + NVIDIA 시뮬레이션 평가 파이프라인</h3>
+  <div class="svg-frame">
+  <svg viewBox="0 0 1200 300" role="img" aria-label="실제 영상 데이터와 NVIDIA 디지털 트윈 시뮬레이션을 결합한 평가 모델 검증 파이프라인">
+    <defs>
+      <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8A5A1A"/>
+      </marker>
+    </defs>
+
+    <rect x="20" y="34" width="220" height="116" rx="12" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <text x="130" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">① 실제 영상 데이터</text>
+    <text x="130" y="90" text-anchor="middle" font-size="11.5" fill="#5B574B">공개 실영상(코넬대 등)</text>
+    <text x="130" y="108" text-anchor="middle" font-size="11.5" fill="#5B574B">RGB / RGB-D 활동 시퀀스</text>
+    <text x="130" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#8A5A1A">라벨 · 세그먼트 · 이벤트</text>
+
+    <rect x="280" y="34" width="220" height="116" rx="12" fill="#FFFDF8" stroke="#D8D0BC"/>
+    <text x="390" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">② 1차 평가 · 라벨 정합</text>
+    <text x="390" y="90" text-anchor="middle" font-size="11.5" fill="#5B574B">실측 기준선(baseline) 확보</text>
+    <text x="390" y="108" text-anchor="middle" font-size="11.5" fill="#5B574B">동작 구간 · 상태 전이 표기</text>
+    <text x="390" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#8A5A1A">실측 vs 합성 분리 표기</text>
+
+    <rect x="540" y="34" width="260" height="116" rx="12" fill="#1E1D19"/>
+    <text x="670" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#C8B892" letter-spacing="1">NVIDIA DIGITAL TWIN</text>
+    <text x="670" y="86" text-anchor="middle" font-size="15" font-weight="800" fill="#F5F3EC">③ 디지털 트윈 · 합성 데이터</text>
+    <text x="670" y="108" text-anchor="middle" font-size="11.5" fill="#D9D4C3">Isaac Sim / Lab · Omniverse · Cosmos 등</text>
+    <text x="670" y="126" text-anchor="middle" font-size="11.5" fill="#D9D4C3">장면 복원 · 조건 변형 · 합성 롤아웃</text>
+    <text x="670" y="144" text-anchor="middle" font-size="10.8" fill="#A8A394">(도구 후보 — 라이선스·GPU 비용 확인 필요)</text>
+
+    <rect x="840" y="34" width="160" height="116" rx="12" fill="#FFFDF8" stroke="#8A5A1A" stroke-width="1.6"/>
+    <text x="920" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1D19">④ 평가 모델</text>
+    <text x="920" y="90" text-anchor="middle" font-size="11.5" fill="#5B574B">일관성 · 현실성</text>
+    <text x="920" y="108" text-anchor="middle" font-size="11.5" fill="#5B574B">다운스트림 과제 성능</text>
+    <text x="920" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#8A5A1A">Sim-to-Real 보정</text>
+
+    <rect x="1040" y="34" width="140" height="116" rx="12" fill="#8A5A1A"/>
+    <text x="1110" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFDF8">⑤ 표준 기고</text>
+    <text x="1110" y="92" text-anchor="middle" font-size="11.5" fill="#F3E7D2">IEEE P4216</text>
+    <text x="1110" y="108" text-anchor="middle" font-size="11.5" fill="#F3E7D2">IEEE P4501</text>
+    <text x="1110" y="124" text-anchor="middle" font-size="11.5" fill="#F3E7D2">IEC WG 12</text>
+    <text x="1110" y="140" text-anchor="middle" font-size="10.8" fill="#F3E7D2">증거 · 재현성</text>
+
+    <line x1="242" y1="92" x2="276" y2="92" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr5)"/>
+    <line x1="502" y1="92" x2="536" y2="92" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr5)"/>
+    <line x1="802" y1="92" x2="836" y2="92" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr5)"/>
+    <line x1="1002" y1="92" x2="1036" y2="92" stroke="#8A5A1A" stroke-width="2.2" marker-end="url(#arr5)"/>
+
+    <!-- bottom principles -->
+    <rect x="20" y="180" width="1160" height="100" rx="12" fill="#F3E7D2" stroke="#D8BE92"/>
+    <text x="40" y="206" font-size="13.5" font-weight="800" fill="#8A5A1A">검증 원칙</text>
+    <text x="40" y="230" font-size="12.5" fill="#3A382F">① 합성(synthetic)과 실측(real)을 항상 분리 표기 — 합성 결과를 실측 성과로 쓰지 않음</text>
+    <text x="40" y="250" font-size="12.5" fill="#3A382F">② 최종 판단은 실측 영상·센서 데이터로 검증 ③ 데이터 라이선스·이용약관·재현성(코드·시드) 명시 ④ 출처가 확인되지 않은 수치는 '확인 필요'로 표기</text>
+    <text x="40" y="270" font-size="12" fill="#5B574B">공개 조사 사례(2026-12-23): NVIDIA 디지털 트윈·합성 데이터 의료 논문 5건 — PMC12227639 (Nature Communications 2025), arXiv:2606.03551, arXiv:2601.02798, arXiv:2601.21129, PMC13637984.</text>
+  </svg>
+  <div class="svg-cap">그림 5 · 실제 영상 데이터 + NVIDIA 디지털 트윈 시뮬레이션 기반 평가 모델 검증 파이프라인</div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card searchable" data-tab="tech" data-title="코넬대 영상 데이터 — 확인 필요">
+      <h4 class="sub" style="margin-top:0">코넬대(Cornell) 영상 데이터 <span class="chip c-check">데이터셋명 미확인</span></h4>
+      <p class="small">메일·Drive·기록에서 '코넬대 영상'의 <strong>특정 데이터셋명·다운로드 경로·이용약관은 아직 확인되지 않았습니다</strong>. 공개 웹에서 확인된 후보는 <strong>Cornell Activity Datasets (CAD-60 / CAD-120)</strong>입니다.</p>
+      <ul class="small" style="margin-top:6px">
+        <li>Cornell University Computer Science, Robot Learning Lab — Kinect RGB-D 영상, 사람 활동 시퀀스.</li>
+        <li>CAD-120: 4명의 피험자, 10개 고수준 활동(예: 약 먹기, 시리얼 만들기, 식사), 120개 3D 영상, 총 61,585 프레임(Koppula et al., ICML 2013).</li>
+        <li>주의: re3data 등록 정보에 2020년 오프라인 표기 — <strong>원 사이트 접근성·배포 상태 확인 필요</strong>.</li>
+      </ul>
+      <p class="tiny" style="margin-top:6px">출처: <a href="https://proceedings.mlr.press/v28/koppula13.pdf" target="_blank" rel="noopener">Koppula &amp; Saxena, ICML 2013</a> · <a href="https://www.re3data.org/repository/r3d100012216" target="_blank" rel="noopener">re3data CAD-60/CAD-120</a></p>
+    </div>
+    <div class="card searchable" data-tab="tech" data-title="NVIDIA 시뮬레이션 — Isaac/Cosmos 확인 필요">
+      <h4 class="sub" style="margin-top:0">NVIDIA 시뮬레이션 (Isaac / Omniverse / Cosmos 등) <span class="chip c-check">도구 후보 · 비용 미확인</span></h4>
+      <ul class="small">
+        <li>국내 통신사 사례: SKT가 NVIDIA Omniverse 기반 Digital Twin Platform, NVIDIA Cosmos를 활용한 Skill Factory(합성 데이터·Sim2Real)를 공개(2026-03~05); LG유플러스는 NVIDIA GPU 플랫폼 기반 로봇 AI 학습·실시간 판단 분산 인프라 공동 연구(6G Vision Fest 2026, 2026-12-09).</li>
+        <li>2026-12-24 모니터 신청 사유에 'NVIDIA 디지털 트윈 기반 시뮬레이션 실행·검증'을 명시.</li>
+        <li class="muted">미확인: 구체 제품 조합(Isaac Sim/Lab·Cosmos 등) 확정, 라이선스·클라우드 GPU 비용, 실행 일정.</li>
+      </ul>
+      <p class="tiny" style="margin-top:6px">출처: <a href="https://news.sktelecom.com/222343" target="_blank" rel="noopener">SKT 뉴스룸</a> · <a href="https://biz.chosun.com/en/en-it/2026/12/09/O5DK2ZZQLBFBFGTE5UOIAUIGFY/" target="_blank" rel="noopener">6G Vision Fest 2026</a></p>
+    </div>
+  </div>
+
+  <h3 class="blk">4.4 데이터 · 출처 상태표 (확인 / 미확인)</h3>
+  <div class="tbl-scroll">
+    <table class="t">
+      <thead><tr><th>항목</th><th>상태</th><th>근거 · 비고</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="tech" data-title="128 토큰 확인됨"><td><strong>128 토큰</strong></td><td><span class="chip c-done">확인</span></td><td>PLATO, arXiv:2612.34276 (2026-12-21) — 128 discrete state tokens</td></tr>
+        <tr class="searchable" data-tab="tech" data-title="64/128/256 어블레이션"><td><strong>64 / 128 / 256 어블레이션</strong></td><td><span class="chip c-plan">제안</span></td><td>미실행 — 초기 기준값으로 128을 참조하고 실험으로 결정</td></tr>
+        <tr class="searchable" data-tab="tech" data-title="동적 영역 선택적 토큰화"><td><strong>동적 영역 선택적 토큰화</strong></td><td><span class="chip c-check">제안 · 상세 수치/출처 확인 필요</span></td><td>2026-12-25 제안 개념 — 선행연구 조사·실험 전</td></tr>
+        <tr class="searchable" data-tab="tech" data-title="코넬대 영상 데이터"><td><strong>코넬대 영상 데이터</strong></td><td><span class="chip c-check">데이터셋명 확인 필요</span></td><td>공개 후보 CAD-60/CAD-120(웹 확인) — 실제 사용할 데이터셋·약관 미확인</td></tr>
+        <tr class="searchable" data-tab="tech" data-title="NVIDIA 시뮬레이션 도구"><td><strong>NVIDIA 시뮬레이션</strong></td><td><span class="chip c-check">도구 후보 · 비용 미확인</span></td><td>Isaac / Omniverse / Cosmos 계열 — 라이선스·GPU 비용 확인 필요</td></tr>
+        <tr class="searchable" data-tab="tech" data-title="합성데이터 비중 전망"><td><strong>합성 데이터 비중 전망 (약 20% → 90% 초과)</strong></td><td><span class="chip c-check">전망치 · 공식 통계 아님</span></td><td>Gartner 전망(NVIDIA 인용) — 2026 현재 / 2030 전망</td></tr>
+        <tr class="searchable" data-tab="tech" data-title="GR00T N1 합성 데이터 사례"><td><strong>GR00T N1 사례 (실측 88h + 합성 6,500h, 약 98% 합성)</strong></td><td><span class="chip c-check">개별 사례</span></td><td>NVIDIA 공개 사례 — 전체 산업 통계 아님</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================================================================== TAB 5 -->
+<section class="tab-panel" id="panel-roadmap" data-panel="roadmap">
+  <div class="sec-head">
+    <div class="kicker">05 · 2027 Roadmap &amp; Status</div>
+    <h2>2027년 분기별 로드맵 &amp; 실행 현황표</h2>
+    <p>분기 배치는 2026-12-25 기준 제안이며, 기관 회신·회의 일정에 따라 조정합니다. 체크박스는 이 브라우저에 저장(localStorage)됩니다.</p>
+  </div>
+
+  <h3 class="blk">5.1 2027 간트 타임라인</h3>
+  <div class="gantt">
+    <div class="gantt-inner">
+      <div class="g-row head">
+        <div></div>
+        <div class="g-cell q" style="grid-column:2 / span 3">Q1 (1–3월)</div>
+        <div class="g-cell q" style="grid-column:5 / span 3">Q2 (4–6월)</div>
+        <div class="g-cell q" style="grid-column:8 / span 3">Q3 (7–9월)</div>
+        <div class="g-cell q" style="grid-column:11 / span 3">Q4 (10–12월)</div>
+      </div>
+      <div class="g-row head">
+        <div></div>
+        <div class="g-cell" style="grid-column:2">1</div><div class="g-cell" style="grid-column:3">2</div><div class="g-cell" style="grid-column:4">3</div>
+        <div class="g-cell" style="grid-column:5">4</div><div class="g-cell" style="grid-column:6">5</div><div class="g-cell" style="grid-column:7">6</div>
+        <div class="g-cell" style="grid-column:8">7</div><div class="g-cell" style="grid-column:9">8</div><div class="g-cell" style="grid-column:10">9</div>
+        <div class="g-cell" style="grid-column:11">10</div><div class="g-cell" style="grid-column:12">11</div><div class="g-cell" style="grid-column:13">12</div>
+      </div>
+      <div class="g-row"><div class="g-label">IEEE P4501 · AI-14 기고·회의<small>02-16 · 03-09 · 04-06</small></div><div class="g-cell bar-bronze" style="grid-column:2 / span 4"><em>AI-14 기고 · 2/16 발표</em></div></div>
+      <div class="g-row"><div class="g-label">P4501 후속 (에디터·2차 기고)</div><div class="g-cell bar-bronze" style="grid-column:8 / span 3"><em>후속 기고</em></div></div>
+      <div class="g-row"><div class="g-label">IEEE P4216 · 합류 → 평가 지표 기고</div><div class="g-cell bar-bronze" style="grid-column:2 / span 2"><em>가입·첫 회의</em></div><div class="g-cell bar-bronze" style="grid-column:5 / span 6"><em>평가 지표 기고 (일관성·현실성·다운스트림)</em></div></div>
+      <div class="g-row"><div class="g-label">KOROS → ISO/TC 299<small>SC 4 · SC 9 · SC 11</small></div><div class="g-cell bar-teal" style="grid-column:2 / span 12"><em>분과 활동 · 대응위원회</em></div></div>
+      <div class="g-row"><div class="g-label">IEC TC 100/WG 12 토크나이저</div><div class="g-cell bar-blue" style="grid-column:2 / span 6"><em>유즈케이스 1~2건</em></div></div>
+      <div class="g-row"><div class="g-label">ITU-T SG21 (TR.WM) 모니터링</div><div class="g-cell bar-grey" style="grid-column:2 / span 12"><em>동향 모니터링 · 사내 보고</em></div></div>
+      <div class="g-row"><div class="g-label">시뮬레이션 PoC<small>공개 영상 + NVIDIA 디지털 트윈</small></div><div class="g-cell bar-green" style="grid-column:2 / span 9"><em>설계 → v0 → 결과 정리</em></div></div>
+      <div class="g-row"><div class="g-label">AI 수료증·디지털 배지 7</div><div class="g-cell bar-ink" style="grid-column:2 / span 12"><em>Q1 2개 → Q2 2개 → Q3 2개 → Q4 1개(선택)</em></div></div>
+      <div class="g-row"><div class="g-label">특허·SEP 후보 도출 (내부)</div><div class="g-cell bar-bronze" style="grid-column:5 / span 7"><em>청구항 ↔ 표준 매핑</em></div></div>
+      <div class="g-row"><div class="g-label">멀티에이전트 표준화 파이프라인 구축</div><div class="g-cell bar-blue" style="grid-column:2 / span 6"><em>모니터링 → 검증 → SEP 후보</em></div></div>
+      <div class="g-row"><div class="g-label">연간 성과 정리 · 2028 계획</div><div class="g-cell bar-grey" style="grid-column:11 / span 3"><em>리더십 보고</em></div></div>
+    </div>
+  </div>
+
+  <h3 class="blk">5.2 2026-12-25 기준 실행 현황</h3>
+  <div class="tbl-scroll">
+    <table class="t">
+      <thead><tr><th>트랙</th><th>현황</th><th>다음 단계</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="roadmap" data-title="IEC TC 100 WG 12 현황"><td><strong>IEC TC 100 / WG 12</strong></td><td>2022~ 참여 · 토크나이저 유즈케이스</td><td>2027년 유즈케이스 1~2건 초안</td><td><span class="chip c-prog">진행 중</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="P4501 Non-voting member 등록"><td><strong>IEEE P4501</strong></td><td>Non-voting member 등록 완료(2026-12-23) · AI-14 제안 반영</td><td>2027-02-16 회의 발표 자료·기고문</td><td><span class="chip c-done">완료</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="P4216 가입 문의 메일 발송"><td><strong>IEEE P4216</strong></td><td>가입 문의 메일 발송(2026-12-25 19:52, c.bahn@ieee.org)</td><td>회신 확인 → 리플렉터 구독 → 첫 회의</td><td><span class="chip c-done">발송 완료</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="KOROS 온라인 신청 접수"><td><strong>KOROS</strong></td><td>온라인 신청 접수(2026-12-25 17:47) — SC 4 · SC 9 · SC 11</td><td>승인·분과 배정 확인</td><td><span class="chip c-done">접수 완료</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="ITU-T SG21 TR.WM"><td><strong>ITU-T SG21 TR.WM</strong></td><td>월드모델 기술 프레임워크 초안 모니터링</td><td>주간 트렌드 브리프에 변동 기록</td><td><span class="chip c-plan">모니터링</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="AI 수료증·배지 현황"><td><strong>AI 수료증·배지 7</strong></td><td>후보 7개 확인(2026-12-23 메일)</td><td>Q1: Google Skills → Claude Academy</td><td><span class="chip c-plan">미시작</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="시뮬레이션 PoC 현황"><td><strong>시뮬레이션 PoC</strong></td><td>설계 전 — 공개 영상·평가 지표 정의 필요</td><td>Q1 설계 → Q2 v0</td><td><span class="chip c-plan">미시작</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="멀티 모니터 3~4화면 현황"><td><strong>멀티 모니터 3~4화면</strong></td><td>승인 요청 중 · 신규 투자 0원</td><td>승인 후 24시간 AX 사이클 가동</td><td><span class="chip c-check">승인 대기</span></td></tr>
+        <tr class="searchable" data-tab="roadmap" data-title="GitHub 공개 저장소 현황"><td><strong>GitHub 공개 저장소</strong></td><td>로컬·Drive 완성본 준비 · <code>gh</code> 토큰에 저장소 생성 권한 없음(403)</td><td>github.com에서 빈 저장소 <code>lgu-std-physical-ai-hub</code> 생성 → push · Pages</td><td><span class="chip c-check">사용자 생성 대기</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="blk">5.3 2027 분기별 체크리스트 <span class="muted" style="font-weight:600; font-size:13px">(브라우저에 자동 저장)</span></h3>
+  <div class="chk-tools no-print">
+    <button class="btn" id="chk-reset" type="button">전체 체크 초기화</button>
+    <button class="btn" onclick="window.print()" type="button">인쇄 / PDF 저장</button>
+    <span class="tiny">체크 상태는 이 브라우저 localStorage에만 저장됩니다.</span>
+  </div>
+
+  <div class="chk-group" data-group="q1">
+    <div class="chk-head"><h4>Q1 (2027-01 ~ 03)</h4><div class="pg"><span class="pgtext">0 / 0</span><div class="pgbar"><i></i></div></div></div>
+    <div class="chk-list">
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q1 P4501 AI-14 기고문 완성"><input type="checkbox" data-check="q1-ai14"><span class="ct">IEEE P4501 AI-14 기고문 초안 완성 · 리플렉터 공유<span class="cm">Common Tokenization for Sensor, State, and Action Sequences (WS1 용어 · WS2 요구사항) · 2027-02-16 회의 대응</span></span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q1 P4501 2/16·3/9 회의 참석"><input type="checkbox" data-check="q1-p4501mtg"><span class="ct">P4501 회의 참석 (02-16 · 03-09) · 04-06 일정 확인<span class="cm">2026-12-31 유즈케이스 양식 · AI-06 마감, 2027-02-11 AI-10 마감 확인</span></span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q1 P4216 가입 회신·첫 회의"><input type="checkbox" data-check="q1-p4216"><span class="ct">IEEE P4216 회신 확인 → 리플렉터 구독 → 첫 WG 회의 참석<span class="cm">2026-12-25 가입 문의 발송(c.bahn@ieee.org) · 의장 Bowen Zhou</span></span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q1 KOROS 분과 배정 확인"><input type="checkbox" data-check="q1-koros"><span class="ct">KOROS 승인·분과 배정 확인 (SC 4 · SC 9 · SC 11) → 활동 시작<span class="cm">2026-12-25 온라인 신청 접수 완료</span></span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q1 WG12 유즈케이스 초안"><input type="checkbox" data-check="q1-wg12"><span class="ct">IEC TC 100/WG 12 토크나이저 유즈케이스 1~2건 초안</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q1 AI 배지 1차"><input type="checkbox" data-check="q1-badge"><span class="ct">AI 배지 1차: Google Skills(45분) · Claude Academy(3~4시간)</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q1 시뮬레이션 PoC 설계"><input type="checkbox" data-check="q1-poc"><span class="ct">시뮬레이션 PoC 설계: 공개 영상 1종 선정(코넬대 등) + 평가 지표 정의<span class="cm">데이터셋명·라이선스 확인 필요 · 실측/합성 분리</span></span></label>
+    </div>
+  </div>
+
+  <div class="chk-group" data-group="q2">
+    <div class="chk-head"><h4>Q2 (2027-04 ~ 06)</h4><div class="pg"><span class="pgtext">0 / 0</span><div class="pgbar"><i></i></div></div></div>
+    <div class="chk-list">
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q2 P4216 평가 지표 기고 초안"><input type="checkbox" data-check="q2-p4216"><span class="ct">IEEE P4216 평가 지표(일관성 · 현실성 · 다운스트림) 기고 초안</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q2 WG12 유즈케이스 기고 제출"><input type="checkbox" data-check="q2-wg12"><span class="ct">WG 12 토크나이저 유즈케이스 기고 제출</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q2 시뮬레이션 PoC v0"><input type="checkbox" data-check="q2-poc"><span class="ct">시뮬레이션 PoC v0: 실측 vs 합성 분리 리포트</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q2 AI 배지 2차"><input type="checkbox" data-check="q2-badge"><span class="ct">AI 배지 2차: Microsoft Applied Skills · IBM SkillsBuild</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q2 KOROS SC9·SC11 대응"><input type="checkbox" data-check="q2-koros"><span class="ct">KOROS SC 9(의료로봇) · SC 11(로봇 응용) 대응 활동</span></label>
+    </div>
+  </div>
+
+  <div class="chk-group" data-group="q3">
+    <div class="chk-head"><h4>Q3 (2027-07 ~ 09)</h4><div class="pg"><span class="pgtext">0 / 0</span><div class="pgbar"><i></i></div></div></div>
+    <div class="chk-list">
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q3 P4501 후속 기고"><input type="checkbox" data-check="q3-p4501"><span class="ct">IEEE P4501 후속 기고 · 역할(에디터 등) 논의</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q3 P4216 기고 제출"><input type="checkbox" data-check="q3-p4216"><span class="ct">IEEE P4216 기고 제출</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q3 특허·SEP 후보 워크숍"><input type="checkbox" data-check="q3-sep"><span class="ct">특허·SEP 후보 도출 워크숍 (청구항 ↔ 표준 요구사항 매핑)</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q3 AI 배지 3차"><input type="checkbox" data-check="q3-badge"><span class="ct">AI 배지 3차: AWS Cloud Quest · OpenAI Academy</span></label>
+    </div>
+  </div>
+
+  <div class="chk-group" data-group="q4">
+    <div class="chk-head"><h4>Q4 (2027-10 ~ 12)</h4><div class="pg"><span class="pgtext">0 / 0</span><div class="pgbar"><i></i></div></div></div>
+    <div class="chk-list">
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q4 표준화 연간 성과 정리"><input type="checkbox" data-check="q4-review"><span class="ct">표준화 연간 성과 정리 (리더십 보고)</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q4 2028 계획 수립"><input type="checkbox" data-check="q4-plan"><span class="ct">2028년 표준화 계획 수립</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q4 시뮬레이션 결과 정리"><input type="checkbox" data-check="q4-poc"><span class="ct">시뮬레이션 PoC 결과 정리 (논문·기고 연계)</span></label>
+      <label class="chk-item searchable" data-tab="roadmap" data-title="Q4 Higgsfield 배지 (선택)"><input type="checkbox" data-check="q4-badge"><span class="ct">AI 배지 4차(선택): Higgsfield Academy — 유료 구독·크레딧 필요</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== TAB 6 -->
+<section class="tab-panel" id="panel-ax" data-panel="ax">
+  <div class="sec-head">
+    <div class="kicker">06 · AI Certificates &amp; Work AX</div>
+    <h2>AI 수료증·디지털 배지 7가지 &amp; 업무 AX · 자동화 계획</h2>
+    <p>2026-12-23 21:10 회사 메일로 정리한 「회사가 직접 주는 AI 수료증 · 배지 7가지」(YouTube 채널 MODZ 영상, 2026-12-08 업로드 요약)의 7과정입니다. <strong>모두 국가·공인 자격증이 아니라 각 회사가 주는 공식 수료증·디지털 배지</strong>이며, 대부분 영어 과정입니다.</p>
+  </div>
+
+  <div class="callout">
+    <div class="ct">먼저 알아 둘 것</div>
+    <p class="small">7곳 중 6곳은 무료, <strong>Higgsfield만 수강료는 무료지만 과제에 유료 구독·크레딧이 필요</strong>. 배지·수료증은 가입한 이메일·이름으로 발급. 내용은 2026-12-08 기준이므로 신청 링크·난이도·비용은 바뀔 수 있음(신청 링크는 영상 채널 안내 기준).</p>
+  </div>
+
+  <h3 class="blk">6.1 AI 수료증·배지 7가지</h3>
+  <div class="tbl-scroll">
+    <table class="t">
+      <thead><tr><th>#</th><th>과정 · 발급</th><th>내용</th><th>시간</th><th>비용 · 조건</th><th>평가 · 발급</th><th>우선순위</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="ax" data-title="Claude Academy AI Fluency 4D 프레임워크">
+          <td>1</td><td><strong>Claude Academy</strong><br><span class="tiny">Anthropic</span></td><td><em>AI Fluency: Frameworks and Foundations</em> — AI에게 일 맡기기(위임)부터 결과 따져 보기(분별력)까지 4D 프레임워크</td><td>14레슨 · 3~4시간</td><td>무료</td><td>마지막 평가 통과 시 수료증</td><td><span class="chip c-bronze">추천 2순위</span></td>
+        </tr>
+        <tr class="searchable" data-tab="ax" data-title="Google Skills 생성형 AI 소개">
+          <td>2</td><td><strong>Google Skills</strong><br><span class="tiny">Google</span></td><td><em>생성형 AI 소개</em> 입문 과정</td><td>45분</td><td>무료 · 선수 과목 없음</td><td>수료 시 배지</td><td><span class="chip c-bronze">추천 1순위 (가장 가벼움)</span></td>
+        </tr>
+        <tr class="searchable" data-tab="ax" data-title="OpenAI Academy AI Foundations">
+          <td>3</td><td><strong>OpenAI Academy</strong><br><span class="tiny">OpenAI</span></td><td><em>AI Foundations</em> — 프롬프트 · 맥락 · 결과 검토</td><td>60~75분</td><td>무료</td><td>평가 80% 이상이면 배지 (오픈AI는 '자격증이 아님'이라고 직접 밝힘)</td><td><span class="chip c-plan">후순위</span></td>
+        </tr>
+        <tr class="searchable" data-tab="ax" data-title="Microsoft Applied Skills Streamline business workflows with AI chat">
+          <td>4</td><td><strong>Microsoft Applied Skills</strong><br><span class="tiny">Microsoft</span></td><td><em>Streamline business workflows with AI chat</em> — Microsoft 365 Copilot으로 Word · PowerPoint · Outlook · Excel 실습 랩 평가</td><td>약 2시간</td><td>평가 무료 · 영어만</td><td>실습 랩 평가 통과 (다시 보려면 72시간 뒤)</td><td><span class="chip c-bronze">추천 3순위 (보고서·회의록 증빙)</span></td>
+        </tr>
+        <tr class="searchable" data-tab="ax" data-title="IBM SkillsBuild AI Literacy">
+          <td>5</td><td><strong>IBM SkillsBuild</strong><br><span class="tiny">IBM</span></td><td><em>AI Literacy</em> — AI 원리부터 산업별 활용 사례 · 비즈니스 과제 실습</td><td>4시간</td><td>무료</td><td>Credly 배지</td><td><span class="chip c-plan">추천 (기초 이론)</span></td>
+        </tr>
+        <tr class="searchable" data-tab="ax" data-title="AWS Skill Builder Cloud Quest Generative AI Practitioner">
+          <td>6</td><td><strong>AWS Skill Builder</strong><br><span class="tiny">Amazon Web Services</span></td><td><em>Cloud Quest: Generative AI Practitioner</em> — 3D 게임 속 도시에서 미션을 깨며 프롬프트 · 파운데이션 모델 · 책임 있는 AI 학습</td><td>— (게임형)</td><td>무료</td><td>완료 시 공식 배지</td><td><span class="chip c-plan">후순위</span></td>
+        </tr>
+        <tr class="searchable" data-tab="ax" data-title="Higgsfield Academy AI Creation First Steps">
+          <td>7</td><td><strong>Higgsfield Academy</strong><br><span class="tiny">Higgsfield</span></td><td><em>AI Creation: First Steps</em> — 영상 · 제품 사진 · 세로 영상 광고 과제 제출</td><td>1시간 42분</td><td>수강 무료 · <strong>과제에 유료 구독·크레딧 필요</strong></td><td>과제 제출 시 수료증</td><td><span class="chip c-out">선택 · 유료</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tiny" style="margin-top:6px">출처: 2026-12-23 21:10 회사 메일 「[자료정리] 회사가 직접 주는 AI 수료증·배지 7가지」 — YouTube 채널 MODZ(@MODZ-v9j) 「클로드 · 챗GPT 잘 쓴다는 거 증명할 수 있어요? | 회사가 직접 주는 AI 수료증 · 배지 7가지」, 2026-12-08 업로드 · 1분 02초 · 조회수 134,724회 · 좋아요 2.8천(2026-12-23 확인) 요약. <strong>작성 시점 기준이며 채널 안내 링크·비용은 변동 가능.</strong></p>
+
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card searchable" data-tab="ax" data-title="배지 추천 순서"><h4 class="sub" style="margin-top:0">실행 순서 (권장)</h4><p class="small">① Google Skills 45분(가장 가벼운 시작) → ② Claude Academy 4D(위임→분별력, 현재 검증 방식과 직접 연결) → ③ Microsoft Applied Skills(M365 Copilot 실습 → 회의록·보고서 역량 증빙) → ④ IBM → ⑤ OpenAI → ⑥ AWS → ⑦ Higgsfield(선택).</p></div>
+    <div class="card searchable" data-tab="ax" data-title="배지 분기 배정"><h4 class="sub" style="margin-top:0">분기 배정 (제안)</h4><p class="small">Q1: Google Skills · Claude Academy<br>Q2: Microsoft Applied Skills · IBM SkillsBuild<br>Q3: AWS Cloud Quest · OpenAI Academy<br>Q4: Higgsfield(선택)</p></div>
+    <div class="card searchable" data-tab="ax" data-title="배지 → 업무 연결"><h4 class="sub" style="margin-top:0">업무 연결 포인트</h4><p class="small">Claude Academy의 4D 프레임워크(위임→분별력)는 멀티에이전트 검증 루프와 같은 원리. Microsoft Applied Skills는 회의록·보고서·표준 대조 문서 작성 역량 증빙으로 이어집니다.</p></div>
+  </div>
+
+  <h3 class="blk">6.2 업무 효율화 · 자동화 (AX) 계획</h3>
+  <div class="grid g3">
+    <div class="card searchable" data-tab="ax" data-title="AX 1단계 개인 업무 자동화"><div class="chip c-bronze">STEP 1</div><h4 class="sub">개인 업무 자동화</h4><p class="small">표준 동향 주간 브리프 자동 생성, 회의록·기고문 초안을 에이전트가 1차 작성하고 사람이 검증하는 방식으로 전환.</p></div>
+    <div class="card searchable" data-tab="ax" data-title="AX 2단계 멀티에이전트 파이프라인"><div class="chip c-bronze">STEP 2</div><h4 class="sub">멀티에이전트 파이프라인</h4><p class="small">모니터링 → 초안 → 기술·중복성 검증 → SEP 후보 → 리뷰 대조. 야간 병렬 실행, 오전 HITL 승인 게이트.</p></div>
+    <div class="card searchable" data-tab="ax" data-title="AX 3단계 조직 확산"><div class="chip c-bronze">STEP 3</div><h4 class="sub">조직 확산 · 거버넌스</h4><p class="small">팀 얼라인 표준화 거버넌스, 산출물 템플릿·체크리스트 공유, 성과 지표(리드타임·누락률·검증 커버리지) 보고.</p></div>
+  </div>
+
+  <div class="tbl-scroll" style="margin-top:14px">
+    <table class="t">
+      <thead><tr><th>업무</th><th>현재</th><th>자동화 후 (목표)</th><th>에이전트 · 도구</th><th>승인 게이트 (HITL)</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="ax" data-title="타 기고 모니터링 자동화"><td><strong>타 기고·표준 모니터링</strong></td><td>주 1회 수동 확인</td><td>매일 야간 배치 요약 → 오전 브리프</td><td>모니터링 에이전트 · IEEE SA PAR / IEC / ITU-T / ISO / KOROS / 뉴스룸</td><td>주간 브리프 검토·공유 승인</td></tr>
+        <tr class="searchable" data-tab="ax" data-title="기고 초안 작성 자동화"><td><strong>표준 기고 초안</strong></td><td>문서 1편에 수일</td><td>에이전트 1차 초안 + 원문 대조 → 사람 수정</td><td>초안 에이전트 · SSOT 기준 파일</td><td>제출 전 승인</td></tr>
+        <tr class="searchable" data-tab="ax" data-title="기술·중복성 검증 자동화"><td><strong>기술·중복성 검증</strong></td><td>개별 검토</td><td>문헌·특허·표준 3중 교차 검증</td><td>검증 에이전트 (Multi-Agent Verification Loop)</td><td>충돌·쟁점 판단 승인</td></tr>
+        <tr class="searchable" data-tab="ax" data-title="특허·SEP 후보 도출 자동화"><td><strong>특허·SEP 후보</strong></td><td>사후 정리</td><td>청구항 ↔ 표준 요구사항 매핑 후보 자동 생성</td><td>SEP 후보 에이전트 · SEP Lifecycle Governance</td><td>변리·지재 검토 및 출원 판단</td></tr>
+        <tr class="searchable" data-tab="ax" data-title="시뮬레이션 배치 자동화"><td><strong>시뮬레이션 · 리서치</strong></td><td>단발 실행</td><td>야간 배치 실행 → 오전 결과 대조표</td><td>시뮬레이션 배치 · NVIDIA 디지털 트윈(후보)</td><td>결과 신뢰성·합성/실측 구분 확인</td></tr>
+        <tr class="searchable" data-tab="ax" data-title="회의록·보고서 자동화"><td><strong>회의록·보고서</strong></td><td>수동 작성</td><td>Copilot 실습 기반 템플릿 + 초안 자동화</td><td>Microsoft 365 Copilot (Applied Skills 연계)</td><td>최종 문안 승인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout teal" style="margin-top:14px">
+    <div class="ct">AX 성과 지표 (제안 — 도입 후 실측)</div>
+    <p class="small">주간 센싱 브리프 1회 · 기고 초안 리드타임 단축(목표, 실측 전) · 검증 커버리지 · 누락 0건 · AI 배지 7/7 · HITL 승인 100%. 외부 발송·투표·기고 제출은 자동화하지 않고 사람 승인 게이트를 유지합니다.</p>
+  </div>
+</section>
+
+<!-- ====================================================================== TAB 7 -->
+<section class="tab-panel" id="panel-glossary" data-panel="glossary">
+  <div class="sec-head">
+    <div class="kicker">07 · Advanced Terminology</div>
+    <h2>리더십 보고용 어드밴스드 전문 용어집</h2>
+    <p>임원·리더십 보고에 바로 쓸 수 있는 최신 영문 용어 + 한 줄 쉬운 뜻 + 보고용 예시 문장입니다. 검색으로 바로 찾으세요.</p>
+  </div>
+
+  <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px">
+    <input id="glossary-search" type="search" placeholder="용어집 검색: Orchestration, HITL, SEP, Token …" aria-label="용어집 검색">
+    <span class="tiny" id="glossary-count"></span>
+  </div>
+
+  <div class="grid g2" id="glossary-grid">
+    <div class="term-card searchable" data-tab="glossary" data-title="Agentic Orchestration 에이전트 오케스트레이션">
+      <div class="en">Agentic Orchestration</div><div class="ko">에이전트 오케스트레이션</div>
+      <div class="def">여러 AI 에이전트의 역할·순서·검증 게이트를 설계해 일괄 실행하고 조정하는 운영 방식.</div>
+      <div class="ex"><b>보고 예시</b> “Agentic Orchestration 기반으로 표준 기고 파이프라인을 구축해 모니터링→초안→검증→SEP 후보 도출을 병렬로 수행하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="AI-Native Workflow AI 네이티브 업무 흐름">
+      <div class="en">AI-Native Workflow</div><div class="ko">AI 네이티브 업무 흐름</div>
+      <div class="def">처음부터 AI가 초안·검증·모니터링을 맡는 것을 전제로 다시 설계한 업무 프로세스.</div>
+      <div class="ex"><b>보고 예시</b> “기존 수동 검토 절차를 AI-Native Workflow로 재설계해 야간 자율 실행·오전 HITL 검토 체계로 전환하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Human-in-the-Loop HITL 사람 개입 승인 지점">
+      <div class="en">Human-in-the-Loop (HITL)</div><div class="ko">사람 개입 승인 지점</div>
+      <div class="def">외부 발송·투표·제출 같은 비가역 단계에 사람 승인 게이트를 두는 설계.</div>
+      <div class="ex"><b>보고 예시</b> “외부 기고 제출·투표는 Human-in-the-Loop 승인 게이트를 두어 리스크를 통제합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="SEP Lifecycle Governance 표준특허 생애주기 거버넌스">
+      <div class="en">SEP Lifecycle Governance</div><div class="ko">표준특허(SEP) 생애주기 거버넌스</div>
+      <div class="def">표준 기고 → 채택 → 특허 청구항 정합성 → 라이선스까지 단계별로 관리하는 규칙 체계.</div>
+      <div class="ex"><b>보고 예시</b> “SEP Lifecycle Governance 체계로 기고 단계에서부터 청구항 정합성을 추적하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Sparse World-Model Tokenization 희소 월드모델 토큰화">
+      <div class="en">Sparse World-Model Tokenization</div><div class="ko">희소 월드모델 토큰화</div>
+      <div class="def">화면 전체가 아니라 움직임·변화가 있는 일부 영역만 골라 월드모델 토큰으로 압축하는 방식.</div>
+      <div class="ex"><b>보고 예시</b> “Sparse World-Model Tokenization으로 동적 영역만 토큰화해 연산 효율과 상시 관찰 지속성을 확보하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Action-Conditioned Rollout 행동 조건부 롤아웃">
+      <div class="en">Action-Conditioned Rollout</div><div class="ko">행동 조건부 롤아웃</div>
+      <div class="def">로봇·정책이 취할 행동을 조건으로 주고 월드모델이 다음 상태를 시뮬레이션하는 것.</div>
+      <div class="ex"><b>보고 예시</b> “Action-Conditioned Rollout으로 후보 행동별 결과를 사전에 비교·평가합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Sim-to-Real Calibration 시뮬레이션-실측 보정">
+      <div class="en">Sim-to-Real Calibration</div><div class="ko">시뮬레이션-실측 보정</div>
+      <div class="def">합성·시뮬레이션 결과와 실제 영상·센서 데이터 간 차이를 보정해 평가 신뢰도를 맞추는 절차.</div>
+      <div class="ex"><b>보고 예시</b> “Sim-to-Real Calibration을 적용하고 합성과 실측 결과를 분리 표기해 평가 신뢰도를 확보합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Multi-Agent Verification Loop 멀티에이전트 검증 루프">
+      <div class="en">Multi-Agent Verification Loop</div><div class="ko">멀티에이전트 검증 루프</div>
+      <div class="def">생성 에이전트와 검증 에이전트를 분리해 교차 검토·재작성을 반복하는 품질 루프.</div>
+      <div class="ex"><b>보고 예시</b> “Multi-Agent Verification Loop로 기고 초안의 중복성·수치·용어 정합성을 교차 검증합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Evaluation-Driven Standardization 평가 주도 표준화">
+      <div class="en">Evaluation-Driven Standardization</div><div class="ko">평가 주도 표준화</div>
+      <div class="def">표준 요구사항을 평가 지표·테스트 방법에서 역산해 설계하는 접근.</div>
+      <div class="ex"><b>보고 예시</b> “Evaluation-Driven Standardization 관점에서 월드모델 평가 기준을 선제적으로 제안하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Token Budget 토큰 예산">
+      <div class="en">Token Budget</div><div class="ko">토큰 예산</div>
+      <div class="def">한 프레임·한 상태를 표현하는 데 허용되는 토큰 수(기준 예: 128).</div>
+      <div class="ex"><b>보고 예시</b> “128 토큰 예산 안에서 동적 영역과 정적 앵커의 배분을 최적화하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Motion-Guided ROI Token Allocation 움직임 기반 ROI 토큰 배분">
+      <div class="en">Motion-Guided ROI Token Allocation</div><div class="ko">움직임 기반 ROI 토큰 배분</div>
+      <div class="def">움직임·변화 마스크로 관심영역(ROI)을 정하고 토큰 예산을 그 영역에 우선 배분하는 기법.</div>
+      <div class="ex"><b>보고 예시</b> “Motion-Guided ROI Token Allocation으로 토큰을 변화 영역에 집중 배분합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Common Tokenization 공통 토큰화">
+      <div class="en">Common Tokenization (Sensor · State · Action)</div><div class="ko">센서·상태·행동 공통 토큰화</div>
+      <div class="def">형식과 주기가 다른 센서 입력·상태·행동을 하나의 공통 토큰 시퀀스로 표현하는 규격. (IEEE P4501 AI-14 제안)</div>
+      <div class="ex"><b>보고 예시</b> “IEEE P4501 AI-14로 센서·상태·행동 공통 토큰화 규격을 제안하며 서비스 피지컬 AI 상호운용성에 기여합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Tokenizer Interoperability 토크나이저 상호운용성">
+      <div class="en">Tokenizer Interoperability</div><div class="ko">토크나이저 상호운용성</div>
+      <div class="def">서로 다른 모델·기기가 같은 토큰 규격을 공유해 데이터를 주고받을 수 있는 성질.</div>
+      <div class="ex"><b>보고 예시</b> “토크나이저 상호운용성을 확보해 IEC TC 100/WG 12와 P4501의 토큰 규격을 정합시킵니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Downstream Task Support 다운스트림 태스크 지원">
+      <div class="en">Downstream Task Support</div><div class="ko">다운스트림 태스크 지원 능력</div>
+      <div class="def">월드모델이 예측·생성한 표현이 실제 하위 과제(계획·제어·평가) 성능을 얼마나 돕는지. IEEE P4216 평가 축.</div>
+      <div class="ex"><b>보고 예시</b> “일관성·현실성과 함께 Downstream Task Support를 평가 지표로 제안합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="World-Model Evaluation Framework 월드모델 평가 프레임워크">
+      <div class="en">World-Model Evaluation Framework</div><div class="ko">월드모델 평가 프레임워크</div>
+      <div class="def">월드모델의 일관성·현실성·다운스트림 성능을 측정하는 지표와 방법의 체계(IEEE P4216 범위).</div>
+      <div class="ex"><b>보고 예시</b> “IEEE P4216 World-Model Evaluation Framework에 서비스 환경 평가 항목을 기고하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Digital Twin & Synthetic Data 디지털 트윈 합성 데이터">
+      <div class="en">Digital Twin &amp; Synthetic Data</div><div class="ko">디지털 트윈 · 합성 데이터</div>
+      <div class="def">현실 환경을 가상 공간에 복제하고 조건을 바꿔 시뮬레이션·합성 데이터를 만드는 것.</div>
+      <div class="ex"><b>보고 예시</b> “Digital Twin &amp; Synthetic Data로 평가 시나리오를 확장하되 실측과 분리해 검증합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Gap-Filling Force-Multiplier 기여형 보완형 스탠스">
+      <div class="en">Gap-Filling / Force-Multiplier Stance</div><div class="ko">빈칸 보완형 · 힘 증폭형 스탠스</div>
+      <div class="def">팀과 대립하지 않고, 팀 로드맵과 병렬 비교해 빠진 빈칸(White Space)을 찾아 메워 전체 성과를 키우는 태도.</div>
+      <div class="ex"><b>보고 예시</b> “팀 로드맵과 실시간 얼라인되는 Agentic Sensing으로 White Space를 발굴·보완해 팀 전체 성과를 증폭하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Standardization Governance 표준화 거버넌스">
+      <div class="en">Standardization Governance</div><div class="ko">표준화 거버넌스</div>
+      <div class="def">표준화 활동의 역할·의사결정·승인·기록 규칙을 정한 운영 체계.</div>
+      <div class="ex"><b>보고 예시</b> “Standardization Governance 체계로 기고·검증·제출 이력을 추적 관리합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Single Source of Truth 단일 기준 파일">
+      <div class="en">Single Source of Truth (SSOT)</div><div class="ko">단일 기준 파일</div>
+      <div class="def">모든 참여자·에이전트가 같은 기준 파일을 보고 작업하도록 하나로 고정한 원본.</div>
+      <div class="ex"><b>보고 예시</b> “Single Source of Truth 기준 파일을 두고 멀티에이전트가 동일 기준으로 작업하게 합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Agent-to-Agent A2A Interoperability 에이전트 간 상호운용">
+      <div class="en">Agent-to-Agent (A2A) Interoperability</div><div class="ko">에이전트 간 상호운용성</div>
+      <div class="def">서로 다른 개인 AI 비서·에이전트가 위임·승인·신원을 지키며 협업하는 능력.</div>
+      <div class="ex"><b>보고 예시</b> “Agent-to-Agent Interoperability와 발신 통화 인증을 표준화해 개인 AI 협업 신뢰 레이어를 선점하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Delegation Governance 위임 거버넌스">
+      <div class="en">Delegation Governance</div><div class="ko">위임 거버넌스</div>
+      <div class="def">AI가 사람을 대신해 행동할 때 권한 범위·만료·취소·승인 기록을 규정하는 규칙.</div>
+      <div class="ex"><b>보고 예시</b> “Delegation Governance로 에이전트가 대신 실행하는 예약·발신 행위의 권한과 승인 기록을 통제합니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Full-Duplex Agentic Voice 전이중 음성 에이전트">
+      <div class="en">Full-Duplex Agentic Voice</div><div class="ko">전이중 음성 에이전트</div>
+      <div class="def">말하는 중에도 듣고 끼어들기·맞장구를 처리하며 통화 안에서 실제 업무까지 수행하는 음성 AI.</div>
+      <div class="ex"><b>보고 예시</b> “Full-Duplex Agentic Voice와 통화 인증 표준을 통해 2027 Voice AI 시장의 신뢰 기준을 제안하겠습니다.”</div>
+    </div>
+    <div class="term-card searchable" data-tab="glossary" data-title="Evidence-Traceable Reporting 근거 추적 가능 보고">
+      <div class="en">Evidence-Traceable Reporting</div><div class="ko">근거 추적 가능 보고</div>
+      <div class="def">모든 수치·인용에 확인 가능한 출처를 달고, 미확인 항목은 '확인 필요'로 명시하는 보고 방식.</div>
+      <div class="ex"><b>보고 예시</b> “Evidence-Traceable Reporting 원칙으로 확인된 사실과 추정을 구분해 보고합니다.”</div>
+    </div>
+  </div>
+  <div class="gl-empty" id="glossary-empty">검색과 일치하는 용어가 없습니다.</div>
+
+  <h3 class="blk">7.1 리더십 보고 3문장 템플릿</h3>
+  <div class="card">
+    <div class="quote searchable" data-tab="glossary" data-title="보고 템플릿 1 Agentic Orchestration" style="margin-bottom:8px"><button class="cp" data-copy="q-t1">복사</button><span id="q-t1">본 과제는 Agentic Orchestration 기반의 표준화 파이프라인을 구축해 타 기고 모니터링→기고 초안→기술·중복성 검증→SEP 후보 도출을 병렬로 수행하고, Human-in-the-Loop 승인 게이트로 리스크를 통제합니다.</span></div>
+    <div class="quote searchable" data-tab="glossary" data-title="보고 템플릿 2 Sparse World-Model Tokenization" style="margin-bottom:8px"><button class="cp" data-copy="q-t2">복사</button><span id="q-t2">Sparse World-Model Tokenization과 Evaluation-Driven Standardization으로 서비스 피지컬 AI 월드모델의 평가 기준을 선점하고, IEEE P4216·P4501 및 IEC TC 100/WG 12 트랙과 정합성을 확보하겠습니다.</span></div>
+    <div class="quote searchable" data-tab="glossary" data-title="보고 템플릿 3 Agentic Sensing White Space"><button class="cp" data-copy="q-t3">복사</button><span id="q-t3">팀 Winning Tech 로드맵과 실시간 얼라인되는 Agentic Sensing 체계를 구축하여, 팀 내 사각지대(White Space) 발굴 및 선제적 표준·SEP 확보로 팀 전체 성과에 기여하겠습니다.</span></div>
+  </div>
+
+  <h3 class="blk">7.2 상황별 용어 활용 가이드</h3>
+  <div class="tbl-scroll">
+    <table class="t" style="min-width:560px">
+      <thead><tr><th>보고 상황</th><th>쓰는 용어</th><th>한 줄 포인트</th></tr></thead>
+      <tbody>
+        <tr class="searchable" data-tab="glossary" data-title="예산·투자 결재 상황 용어"><td><strong>예산 · 투자 결재</strong></td><td>투자 대비 효과(ROI) · Force-Multiplier · 신규 투자 0원(유휴 장비) · 24시간 AX 운영 사이클</td><td>“추가 비용 없이 유휴 장비로 24시간 운영 사이클을 돕니다.”</td></tr>
+        <tr class="searchable" data-tab="glossary" data-title="위험·통제 보고 상황 용어"><td><strong>위험 · 통제</strong></td><td>Human-in-the-Loop (HITL) · Multi-Agent Verification Loop · Evidence-Traceable Reporting</td><td>“자동화는 하되 제출·투표는 사람이 승인합니다.”</td></tr>
+        <tr class="searchable" data-tab="glossary" data-title="기술 차별성 보고 상황 용어"><td><strong>기술 차별성</strong></td><td>Sparse World-Model Tokenization · Motion-Guided ROI Token Allocation · Common Tokenization · Downstream Task Support</td><td>“움직이는 영역만 토큰화하고, 평가 지표까지 표준으로 연결.”</td></tr>
+        <tr class="searchable" data-tab="glossary" data-title="성과·권리화 보고 상황 용어"><td><strong>성과 · 권리화</strong></td><td>SEP Lifecycle Governance · Evaluation-Driven Standardization · Standardization Governance</td><td>“기고 단계부터 SEP 정합성을 추적합니다.”</td></tr>
+        <tr class="searchable" data-tab="glossary" data-title="조직 협업 보고 상황 용어"><td><strong>조직 · 협업</strong></td><td>Gap-Filling / Force-Multiplier · Agentic Sensing · White Space · Agentic Orchestration</td><td>“팀과 대립이 아니라 빠진 빈칸을 먼저 채웁니다.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>출처 · 범위 · 주의</h4>
+    <ul class="src-list">
+      <li>IEEE SA P4216 — <a href="https://standards.ieee.org/ieee/4216/12820/" target="_blank" rel="noopener">standards.ieee.org/ieee/4216/12820/</a></li>
+      <li>IEEE SA P3704 — <a href="https://standards.ieee.org/ieee/3704/12156/" target="_blank" rel="noopener">standards.ieee.org/ieee/3704/12156/</a></li>
+      <li>PLATO, arXiv:2612.34276 — <a href="https://arxiv.org/abs/2612.34276" target="_blank" rel="noopener">arxiv.org/abs/2612.34276</a></li>
+      <li>Cornell CAD-120 (Koppula &amp; Saxena, ICML 2013) — <a href="https://proceedings.mlr.press/v28/koppula13.pdf" target="_blank" rel="noopener">proceedings.mlr.press/v28/koppula13.pdf</a></li>
+      <li>re3data — Cornell Activity Datasets — <a href="https://www.re3data.org/repository/r3d100012216" target="_blank" rel="noopener">re3data.org/r3d100012216</a></li>
+      <li>LG유플러스 뉴스룸 (MWC26) — <a href="https://news.lguplus.com/21271" target="_blank" rel="noopener">news.lguplus.com/21271</a></li>
+      <li>LG U+ Agentic AICC (2026-05) — <a href="https://www.lguplus.com/biz/insight/success-case/909" target="_blank" rel="noopener">lguplus.com/biz/insight/success-case/909</a></li>
+      <li>LG U+ – Ericsson Voice AI (2026-07) — <a href="https://www.digitaltoday.co.kr/en/view/83377/lg-uplus-to-target-global-voice-ai-market-with-ixi-o" target="_blank" rel="noopener">digitaltoday.co.kr/en/view/83377</a></li>
+      <li>KT Full Duplex S2S 모델 (2026-10) — <a href="https://kode.kt.com/blog/article/17469" target="_blank" rel="noopener">kode.kt.com/blog/article/17469</a></li>
+      <li>KT K RaaS (2026-03) — <a href="https://kode.kt.com/blog/article/12004" target="_blank" rel="noopener">kode.kt.com/blog/article/12004</a></li>
+      <li>SKT MWC26 (2026-03) — <a href="https://news.sktelecom.com/222343" target="_blank" rel="noopener">news.sktelecom.com/222343</a></li>
+      <li>SKT Physical AI 전략 (2026-05) — <a href="https://news.sktelecom.com/224677" target="_blank" rel="noopener">news.sktelecom.com/224677</a></li>
+      <li>6G Vision Fest 2026 (2026-12-09) — <a href="https://biz.chosun.com/en/en-it/2026/12/09/O5DK2ZZQLBFBFGTE5UOIAUIGFY/" target="_blank" rel="noopener">biz.chosun.com</a></li>
+      <li>모두의 AI 출시 (2026-12-14) — <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261214010005558" target="_blank" rel="noopener">asiatoday.co.kr</a></li>
+      <li>KT·LG유플러스 – 피클 MOU (2026-12-22) — <a href="https://www.yna.co.kr/view/AKR20261222059451017" target="_blank" rel="noopener">yna.co.kr</a></li>
+      <li>디지털타임스 3사 3색 (2026-09) — <a href="https://www.dt.co.kr/article/12082212" target="_blank" rel="noopener">dt.co.kr/article/12082212</a></li>
+      <li>LG유플러스 페르소나 인텔리전스 (2026-05) — <a href="https://www.mt.co.kr/tech/2026/05/28/2026052013375857298" target="_blank" rel="noopener">mt.co.kr</a></li>
+      <li>AI 수료증·배지 7 — 2026-12-23 회사 메일 정리 (YouTube MODZ, 2026-12-08)</li>
+    </ul>
+    <p style="margin-top:10px" class="tiny">본 문서는 2026-12-25 기준 공개 자료·공식 기관 페이지와 내부 활동 기록으로 정리한 <strong>공개용 초안(v1.0)</strong>입니다. ‘확인 필요’로 표기된 항목은 아직 출처·수치가 검증되지 않았습니다. 미공개 특허·내부 정보·개인정보는 포함하지 않았습니다. 문의: LG유플러스 CTO 테크인텔리전스팀.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Tabs ---------- */
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  function showTab(id, scroll){
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === id); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === id); });
+    if(scroll !== false){ window.scrollTo({top:0, behavior:'auto'}); }
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); hideResults(); });
+  });
+  var initial = (location.hash || '').replace('#','');
+  if(initial && document.querySelector('.tab-btn[data-tab="'+initial+'"]')){ showTab(initial, false); }
+
+  /* ---------- Global search ---------- */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.searchable'));
+  var searchBox = document.getElementById('global-search');
+  var resBox = document.getElementById('search-results');
+  var tabNames = {};
+  btns.forEach(function(b){ tabNames[b.getAttribute('data-tab')] = b.textContent.replace(/^\s*\d+/,'').trim(); });
+  var currentResults = [];
+
+  function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' '); }
+  items.forEach(function(it){
+    var txt = (it.getAttribute('data-title')||'') + ' ' + it.textContent;
+    it._hay = norm(txt);
+  });
+  function hideResults(){ resBox.classList.remove('open'); resBox.innerHTML=''; currentResults=[]; }
+  function runSearch(){
+    var q = norm(searchBox.value).trim();
+    if(q.length < 1){ hideResults(); return; }
+    var terms = q.split(' ').filter(Boolean);
+    var hits = [];
+    items.forEach(function(it){
+      var ok = terms.every(function(t){ return it._hay.indexOf(t) !== -1; });
+      if(ok) hits.push(it);
+    });
+    currentResults = hits.slice(0, 30);
+    var html = '<div class="sr-head">' + hits.length + '개 항목 일치' + (hits.length>30 ? ' (상위 30개 표시)' : '') + ' — 클릭하면 해당 탭으로 이동</div>';
+    if(!currentResults.length){
+      html = '<div class="sr-empty">일치하는 항목이 없습니다. 다른 키워드로 검색해 보세요.</div>';
+    } else {
+      currentResults.forEach(function(it, idx){
+        var text = it.textContent.replace(/\s+/g,' ').trim();
+        var t = it.getAttribute('data-title') || text.slice(0, 40);
+        var pos = text.toLowerCase().indexOf(terms[0]);
+        var start = Math.max(0, pos - 28);
+        var snip = (start>0?'…':'') + text.slice(start, start+90) + (text.length > start+90 ? '…' : '');
+        html += '<div class="sr-item" role="option" tabindex="0" data-idx="'+idx+'">'
+          + '<div class="m">' + (tabNames[it.getAttribute('data-tab')]||'') + '</div>'
+          + '<div class="t">' + escapeHtml(t) + '</div>'
+          + '<div class="s">' + escapeHtml(snip) + '</div></div>';
+      });
+    }
+    resBox.innerHTML = html;
+    resBox.classList.add('open');
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function goToItem(it){
+    var tab = it.getAttribute('data-tab');
+    if(tab && document.querySelector('.tab-btn[data-tab="'+tab+'"]')){ showTab(tab, false); }
+    hideResults();
+    var label = it.closest('.chk-item') ? it.closest('.chk-item') : it;
+    if(label && label.scrollIntoView){ label.scrollIntoView({behavior:'smooth', block:'center'}); }
+    var target = label || it;
+    target.classList.remove('hl-flash'); void target.offsetWidth; target.classList.add('hl-flash');
+  }
+  searchBox.addEventListener('input', runSearch);
+  searchBox.addEventListener('focus', function(){ if(searchBox.value.trim()) runSearch(); });
+  resBox.addEventListener('click', function(e){
+    var el = e.target.closest('.sr-item'); if(!el) return;
+    var it = currentResults[+el.getAttribute('data-idx')]; if(it) goToItem(it);
+  });
+  resBox.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ var el = e.target.closest('.sr-item'); if(el){ var it = currentResults[+el.getAttribute('data-idx')]; if(it) goToItem(it); } }
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.search-wrap')) hideResults();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ hideResults(); }
+    if((e.ctrlKey||e.metaKey) && e.key === 'k'){ e.preventDefault(); searchBox.focus(); searchBox.select(); }
+  });
+
+  /* ---------- Copy buttons ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('.cp')).forEach(function(b){
+    b.addEventListener('click', function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      if(!el) return;
+      var txt = el.textContent;
+      function done(){ var old = b.textContent; b.textContent='복사됨 ✓'; setTimeout(function(){ b.textContent = old; }, 1400); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+      } else { fallbackCopy(txt, done); }
+    });
+  });
+  function fallbackCopy(txt, cb){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- Checklist (localStorage) ---------- */
+  var KEY = 'std-hub-checklist-v1';
+  var state = {};
+  try{ state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ state = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-check]'));
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function updateProgress(){
+    Array.prototype.slice.call(document.querySelectorAll('.chk-group')).forEach(function(g){
+      var all = g.querySelectorAll('input[data-check]');
+      var on = g.querySelectorAll('input[data-check]:checked');
+      var t = g.querySelector('.pgtext'); var bar = g.querySelector('.pgbar i');
+      if(t) t.textContent = on.length + ' / ' + all.length;
+      if(bar) bar.style.width = (all.length ? Math.round(on.length/all.length*100) : 0) + '%';
+    });
+  }
+  boxes.forEach(function(cb){
+    var id = cb.getAttribute('data-check');
+    cb.checked = !!state[id];
+    cb.addEventListener('change', function(){ state[id] = cb.checked; save(); updateProgress(); });
+  });
+  updateProgress();
+  var resetBtn = document.getElementById('chk-reset');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      if(!window.confirm('모든 체크 상태를 초기화할까요?')) return;
+      state = {}; save();
+      boxes.forEach(function(cb){ cb.checked = false; });
+      updateProgress();
+    });
+  }
+
+  /* ---------- Glossary search ---------- */
+  var gSearch = document.getElementById('glossary-search');
+  var gCards = Array.prototype.slice.call(document.querySelectorAll('#glossary-grid .term-card'));
+  var gCount = document.getElementById('glossary-count');
+  var gEmpty = document.getElementById('glossary-empty');
+  function gFilter(){
+    var q = norm(gSearch.value).trim();
+    var shown = 0;
+    gCards.forEach(function(c){
+      var ok = !q || c._hay.indexOf(q) !== -1;
+      c.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    if(gCount) gCount.textContent = q ? (shown + ' / ' + gCards.length + '개 용어') : (gCards.length + '개 용어');
+    if(gEmpty) gEmpty.style.display = (q && shown === 0) ? 'block' : 'none';
+  }
+  if(gSearch){ gSearch.addEventListener('input', gFilter); gFilter(); }
+
+  /* ---------- Token grid (16 x 8 = 128) ---------- */
+  (function(){
+    var g = document.getElementById('tokgrid');
+    if(!g) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    // dynamic ROI cells (row, col): a moving person region 8x? in the center-left
+    var dyn = {};
+    var roiCells = [[2,5],[2,6],[3,4],[3,5],[3,6],[4,4],[4,5],[4,6],[4,7],[5,4],[5,5],[5,6],[5,7],[6,5],[6,6],[6,7]];
+    roiCells.forEach(function(rc){ dyn[rc[0]+'-'+rc[1]] = true; });
+    var spare = {};
+    [[7,12],[7,13],[7,14],[7,15],[6,13],[6,14],[6,15],[5,14],[5,15]].forEach(function(rc){ spare[rc[0]+'-'+rc[1]] = true; });
+    for(var r=0; r<8; r++){
+      for(var c=0; c<16; c++){
+        var rect = document.createElementNS(NS, 'rect');
+        rect.setAttribute('x', 12 + c*30);
+        rect.setAttribute('y', 30 + r*23);
+        rect.setAttribute('width', 24); rect.setAttribute('height', 17); rect.setAttribute('rx', 4);
+        var key = r+'-'+c;
+        var fill = dyn[key] ? '#C8954A' : (spare[key] ? '#FBF7EC' : '#E8DFC9');
+        rect.setAttribute('fill', fill);
+        rect.setAttribute('stroke', dyn[key] ? '#8A5A1A' : '#D8D0BC');
+        g.appendChild(rect);
+      }
+    }
+  })();
+
+})();
+</script>
+</body>
+</html>
